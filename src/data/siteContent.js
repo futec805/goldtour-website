@@ -19,6 +19,7 @@ export const siteContent = {
     workingHours: { ru: 'Пн–Сб 10:00–19:00', en: 'Mon–Sat 10:00–19:00' },
     telegramUrl: 'https://t.me/goldtour_nn',
     whatsappUrl: 'https://wa.me/79601892464',
+    vkUrl: 'https://vk.ru/goldtour_nn',
     maxPhone: '+7 (910) 393-46-55',
     maxPhoneRaw: '+79103934655',
     maxUrl: 'https://web.max.ru/',

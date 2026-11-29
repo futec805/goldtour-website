@@ -53,6 +53,11 @@ export default function Header() {
                className="flex items-center gap-1.5 hover:text-violet-400 transition-colors">
               <MessageSquare size={14} /> {maxCopied ? t({ ru: 'MAX скопирован!', en: 'MAX copied!' }) : `MAX ${company.maxPhone}`}
             </a>
+            <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
+               className="flex items-center gap-1.5 hover:text-blue-400 transition-colors">
+              <span className="inline-flex items-center justify-center rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-black text-blue-300">VK</span>
+              {t({ ru: 'ВКонтакте', en: 'VK' })}
+            </a>
             <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 hover:text-gold-400 transition-colors">
               <Phone size={14} /> {company.phone}
             </a>
@@ -117,7 +122,7 @@ export default function Header() {
                 {item.label}
               </a>
             ))}
-            <div className="grid grid-cols-3 gap-2 pt-4 border-t border-white/10">
+            <div className="grid grid-cols-2 gap-2 pt-4 border-t border-white/10">
               <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer"
                  className="flex items-center justify-center gap-1.5 bg-green-600 text-white py-2.5 rounded-full font-medium text-xs">
                 <MessageCircle size={15} /> WhatsApp
@@ -130,6 +135,10 @@ export default function Header() {
                  onClick={handleMaxCopied}
                  className="flex items-center justify-center gap-1.5 bg-violet-600 text-white py-2.5 rounded-full font-medium text-xs">
                 <MessageSquare size={15} /> MAX
+              </a>
+              <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
+                 className="flex items-center justify-center gap-1.5 bg-blue-600 text-white py-2.5 rounded-full font-medium text-xs">
+                <span className="font-black text-[11px]">VK</span> {t({ ru: 'ВКонтакте', en: 'VK' })}
               </a>
             </div>
             <button onClick={() => { setCallbackOpen(true); setMobileOpen(false); }}

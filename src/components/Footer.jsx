@@ -144,6 +144,15 @@ export default function Footer({ onOpenLegal }) {
                     : `MAX: ${company.maxPhone}`}
                 </span>
               </a>
+              <a
+                href={company.vkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2.5 bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/40 text-white/80 hover:text-blue-300 p-2.5 rounded-xl transition-all text-xs font-medium"
+              >
+                <span className="inline-flex items-center justify-center rounded bg-blue-500/25 px-1.5 py-0.5 text-[10px] font-black text-blue-300 shrink-0">VK</span>
+                <span>{t({ ru: 'Сообщество ВКонтакте', en: 'VKontakte Community' })}</span>
+              </a>
             </div>
           </div>
         </div>

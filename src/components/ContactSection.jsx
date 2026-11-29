@@ -157,7 +157,7 @@ export default function ContactSection() {
               </div>
 
               {/* Direct messengers buttons */}
-              <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <a
                   href={company.whatsappUrl}
                   target="_blank"
@@ -190,6 +190,15 @@ export default function ContactSection() {
                   <span className="text-[11px] font-medium text-indigo-100 leading-tight">
                     {company.maxPhone}
                   </span>
+                </a>
+                <a
+                  href={company.vkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-blue-600/20 text-center"
+                >
+                  <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-black">VK</span>
+                  <span>{t({ ru: 'ВКонтакте', en: 'VKontakte' })}</span>
                 </a>
               </div>
             </div>
