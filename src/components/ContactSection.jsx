@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, MessageCircle, MessageSquare, CheckCircle, Navigation, Car, Bus } from 'lucide-react';
+import { Mail, MapPin, Clock, Send, MessageCircle, MessageSquare, CheckCircle, Navigation, Car, Bus } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
@@ -111,19 +111,7 @@ export default function ContactSection() {
 
               {/* Contact rows */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 shrink-0">
-                    <Phone size={18} />
-                  </div>
-                  <div>
-                    <div className="text-white/40 text-xs">{t(contact.phoneLabel)}</div>
-                    <a href={`tel:${company.phone}`} className="text-white hover:text-gold-400 font-semibold text-sm transition-colors">
-                      {company.phone}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 sm:col-span-2">
                   <div className="w-9 h-9 rounded-xl bg-gold-500/10 flex items-center justify-center text-gold-400 shrink-0">
                     <Mail size={18} />
                   </div>
