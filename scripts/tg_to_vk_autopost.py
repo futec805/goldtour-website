@@ -1,4 +1,4 @@
-"""Sync new posts from a Telegram channel to a VKontakte community wall."""
+"""Sync new admin posts from a Telegram channel or supergroup to a VK community wall."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def save_state(state: dict) -> None:
 
 
 def tg_get_updates(bot_token: str, offset: int) -> list[dict]:
-    params = {"timeout": 5, "allowed_updates": json.dumps(["channel_post"])}
+    params = {"timeout": 5, "allowed_updates": json.dumps(["channel_post", "message"])}
     if offset > 0:
         params["offset"] = offset
     resp = requests.get(f"https://api.telegram.org/bot{bot_token}/getUpdates", params=params, timeout=20)
@@ -49,6 +49,50 @@ def tg_get_updates(bot_token: str, offset: int) -> list[dict]:
     if not data.get("ok"):
         raise RuntimeError(f"Telegram getUpdates failed: {data}")
     return data.get("result", [])
+
+
+def tg_get_admin_ids(bot_token: str, chat_id: int | str) -> set[int]:
+    resp = requests.get(
+        f"https://api.telegram.org/bot{bot_token}/getChatAdministrators",
+        params={"chat_id": chat_id},
+        timeout=20,
+    ).json()
+    if not resp.get("ok"):
+        return set()
+    return {int(member["user"]["id"]) for member in resp.get("result", []) if "user" in member}
+
+
+def is_authorized_post(upd: dict, post: dict, target_channel: str, admin_cache: dict[int, set[int]], bot_token: str | None) -> bool:
+    chat = post.get("chat", {})
+    if (chat.get("username") or "").lower() != target_channel:
+        return False
+
+    # Ignore replies and non-content service events (joins, pins, title edits)
+    if post.get("reply_to_message"):
+        return False
+    if not (post.get("text") or post.get("caption") or post.get("photo") or post.get("video")):
+        return False
+
+    # Channel posts are always authorized
+    if "channel_post" in upd:
+        return True
+
+    # For groups/supergroups, only mirror posts from group admins/owner or posted as the group itself
+    chat_id = int(chat.get("id", 0))
+    sender_chat = post.get("sender_chat") or {}
+    if int(sender_chat.get("id", 0)) == chat_id:
+        return True
+
+    sender = post.get("from") or {}
+    if sender.get("is_bot"):
+        return False
+    sender_id = int(sender.get("id", 0))
+    if sender_id == 0:
+        return False
+
+    if chat_id not in admin_cache:
+        admin_cache[chat_id] = tg_get_admin_ids(bot_token, chat_id) if bot_token else set()
+    return sender_id in admin_cache[chat_id]
 
 
 def download_tg_file(bot_token: str, file_id: str) -> tuple[bytes, str]:
@@ -117,22 +161,28 @@ def upload_vk_video(vk_token: str, group_id_abs: str, vid_bytes: bytes, filename
     return f"video{save_info['owner_id']}_{save_info['video_id']}"
 
 
-def group_channel_posts(updates: list[dict], target_channel: str, last_msg_id: int) -> tuple[list[dict], int]:
-    """Group consecutive Telegram channel posts (merging media_group_id albums)."""
+def group_channel_posts(
+    updates: list[dict],
+    target_channel: str,
+    last_msg_id: int,
+    bot_token: str | None = None,
+    admin_cache: dict[int, set[int]] | None = None,
+) -> tuple[list[dict], int]:
+    """Group consecutive Telegram channel/group admin posts (merging media_group_id albums)."""
     max_update_id = 0
     grouped: OrderedDict[str, dict] = OrderedDict()
+    cache = admin_cache if admin_cache is not None else {}
 
     for upd in updates:
         uid = int(upd.get("update_id", 0))
         if uid > max_update_id:
             max_update_id = uid
 
-        post = upd.get("channel_post")
+        post = upd.get("channel_post") or upd.get("message")
         if not post:
             continue
 
-        chat = post.get("chat", {})
-        if (chat.get("username") or "").lower() != target_channel:
+        if not is_authorized_post(upd, post, target_channel, cache, bot_token):
             continue
 
         msg_id = int(post.get("message_id", 0))
@@ -155,13 +205,11 @@ def group_channel_posts(updates: list[dict], target_channel: str, last_msg_id: i
             entry["text"] = post.get("text") or post.get("caption") or ""
 
         if post.get("photo"):
-            # Pick highest-resolution PhotoSize
             largest = max(post["photo"], key=lambda p: p.get("file_size", 0))
             entry["photos"].append(largest["file_id"])
 
         if post.get("video"):
             vid = post["video"]
-            # Telegram Bot API getFile supports downloads up to ~20 MB
             if vid.get("file_size", 0) <= 19 * 1024 * 1024:
                 entry["videos"].append(vid["file_id"])
             else:
@@ -230,10 +278,10 @@ def main() -> int:
     offset = last_update_id + 1 if last_update_id > 0 else 0
     updates = tg_get_updates(bot_token, offset)
     if not updates:
-        print("No new Telegram channel updates.")
+        print("No new Telegram updates.")
         return 0
 
-    entries, max_update_id = group_channel_posts(updates, target_channel, last_message_id)
+    entries, max_update_id = group_channel_posts(updates, target_channel, last_message_id, bot_token=bot_token)
     print(f"Fetched {len(updates)} update(s); {len(entries)} new post(s) for @{target_channel}.")
 
     for entry in entries:

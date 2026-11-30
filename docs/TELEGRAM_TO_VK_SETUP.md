@@ -4,11 +4,10 @@ Your repository includes a **100% free** automated cross-poster ([`.github/workf
 
 You only need to add **2 secrets** once inside GitHub:
 
-## Step 1: Create a Telegram Bot & Make It Channel Admin
-1. Open **@BotFather** in Telegram and send `/newbot`.
-2. Give it any name (e.g. `Gold Tour AutoPoster`) and username (e.g. `goldtour_sync_bot`).
-3. Copy the **HTTP API token** it gives you (this is your `TELEGRAM_BOT_TOKEN`).
-4. Open your Telegram channel **`t.me/agencygoldtour`** → **Administrators** → **Add Admin** → search your new bot's username and add it (permission to read messages/post is enough).
+## Step 1: Bot Created (`@goldtour_vk_sync_bot`) — Add It to Your Group
+1. Your Telegram sync bot **`@goldtour_vk_sync_bot`** (`Gold Tour Sync`) has already been created in **`@BotFather`** with **Privacy Mode disabled** (`DISABLED`).
+2. Copy its HTTP API token from your **`@BotFather`** chat in Telegram (this is your `TELEGRAM_BOT_TOKEN`).
+3. Open **`t.me/agencygoldtour`** on your **phone's Telegram app** (earlier connected device) → **Group Info → Edit → Administrators → Add Admin** → add **`@goldtour_vk_sync_bot`** (or add it as a regular group member; the script only mirrors posts sent by group admins/owners!).
 
 ## Step 2: Get a VK Access Token (`VK_ACCESS_TOKEN`)
 > Important: VK normally blocks `wall.post` on basic Community tokens, so use a **VK User Token** from the VK account that administers **`vk.ru/goldtour_nn`** with **`wall, photos, video, groups, offline`** permissions.
