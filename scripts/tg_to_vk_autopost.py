@@ -229,8 +229,12 @@ def publish_entry_to_vk(
     attachments: list[str] = []
 
     for file_id in entry["photos"][:10]:
-        img_bytes, fname = download_tg_file(bot_token, file_id)
-        attachments.append(upload_vk_photo(vk_token, group_id_abs, img_bytes, fname))
+        try:
+            img_bytes, fname = download_tg_file(bot_token, file_id)
+            attachments.append(upload_vk_photo(vk_token, group_id_abs, img_bytes, fname))
+        except Exception as exc:
+            print(f"[WARN] Could not upload photo to VK ({exc}); adding Telegram link.", file=sys.stderr)
+            entry["has_large_media"] = True
 
     message = entry["text"].strip()
     for vid_id in entry["videos"][:2]:
