@@ -347,8 +347,8 @@ export default function TourSearch({ onSelectTour }) {
                 >
                   <MessageSquare size={14} className="shrink-0" />
                   {maxCopied
-                    ? (lang === 'ru' ? 'Номер MAX скопирован!' : 'MAX copied!')
-                    : `MAX ${siteContent.company.maxPhone}`}
+                    ? (lang === 'ru' ? 'Скопировано!' : 'Copied!')
+                    : 'MAX'}
                 </a>
               </div>
             </div>

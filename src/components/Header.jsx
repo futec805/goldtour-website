@@ -49,9 +49,9 @@ export default function Header() {
             </a>
             <a href={company.maxUrl} target="_blank" rel="noopener noreferrer"
                onClick={handleMaxCopied}
-               title={t({ ru: `Открыть MAX и скопировать ${company.maxPhone}`, en: `Open MAX & copy ${company.maxPhone}` })}
+               title={t({ ru: 'Открыть MAX', en: 'Open MAX' })}
                className="flex items-center gap-1.5 hover:text-violet-400 transition-colors">
-              <MessageSquare size={14} /> {maxCopied ? t({ ru: 'MAX скопирован!', en: 'MAX copied!' }) : `MAX ${company.maxPhone}`}
+              <MessageSquare size={14} /> {maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}
             </a>
             <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
                className="flex items-center gap-1.5 hover:text-blue-400 transition-colors">

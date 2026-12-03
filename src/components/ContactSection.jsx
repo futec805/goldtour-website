@@ -169,15 +169,10 @@ export default function ContactSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleMaxClick}
-                  className="flex flex-col items-center justify-center gap-0.5 bg-indigo-600 hover:bg-indigo-500 text-white py-2.5 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-indigo-600/20 text-center"
+                  className="flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white py-3 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-indigo-600/20 text-center"
                 >
-                  <span className="flex items-center gap-1.5">
-                    <MessageSquare size={17} className="shrink-0" />
-                    <span>{maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}</span>
-                  </span>
-                  <span className="text-[11px] font-medium text-indigo-100 leading-tight">
-                    {company.maxPhone}
-                  </span>
+                  <MessageSquare size={18} className="shrink-0" />
+                  <span>{maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}</span>
                 </a>
                 <a
                   href={company.vkUrl}

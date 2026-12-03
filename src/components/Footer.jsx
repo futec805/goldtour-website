@@ -140,8 +140,8 @@ export default function Footer({ onOpenLegal }) {
                 <MessageSquare size={16} className="text-indigo-400 shrink-0" />
                 <span>
                   {maxCopied
-                    ? t({ ru: 'Номер MAX скопирован!', en: 'MAX number copied!' })
-                    : `MAX: ${company.maxPhone}`}
+                    ? t({ ru: 'Скопировано!', en: 'Copied!' })
+                    : 'MAX'}
                 </span>
               </a>
               <a
