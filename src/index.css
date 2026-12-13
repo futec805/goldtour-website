@@ -29,6 +29,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Prevent cross-origin iframes (maps / search embeds) from compositing over open modals */
+body.modal-open iframe {
+  visibility: hidden !important;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

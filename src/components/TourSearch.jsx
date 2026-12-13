@@ -9,10 +9,23 @@ const MEAL_PLAN_EN = {
   'Ультра все включено (UAI)': 'Ultra All Inclusive (UAI)',
   'Завтрак + ужин (HB)': 'Half Board (HB)',
   'Завтраки (BB)': 'Breakfast (BB)',
+  'Полный пансион (FB)': 'Full Board (FB)',
+};
+
+const RESORT_EN = {
+  'Хургада (Hurghada)': 'Hurghada',
+  'Анталья (Antalya)': 'Antalya',
+  'Фуджейра (Fujairah)': 'Fujairah',
+  'Пхукет, Карон (Phuket)': 'Phuket (Karon Beach)',
+  'Южный Мале Атолл (Male)': 'South Male Atoll',
+  'Санья, о. Хайнань (Sanya)': 'Sanya (Hainan)',
 };
 
 const localizeMealPlan = (mealPlan, lang) =>
   lang === 'en' ? (MEAL_PLAN_EN[mealPlan] || mealPlan) : mealPlan;
+
+const localizeResort = (resort, lang) =>
+  lang === 'en' ? (RESORT_EN[resort] || resort) : resort.replace(/\s*\([^)]+\)$/, '');
 
 const BASE = import.meta.env.BASE_URL ? (import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`) : '/';
 
@@ -487,7 +500,7 @@ export default function TourSearch({ onSelectTour }) {
                           {tour.nights} {t({ ru: 'ночей', en: 'nights' })}
                         </div>
                         <div className="absolute bottom-3 left-3 right-3 text-white">
-                          <div className="text-xs text-slate-300">{lang === 'ru' ? tour.country : tour.countryEn} • {tour.resort}</div>
+                          <div className="text-xs text-slate-300">{lang === 'ru' ? tour.country : tour.countryEn} • {localizeResort(tour.resort, lang)}</div>
                           <h4 className="font-heading font-bold text-base truncate">{tour.hotel}</h4>
                         </div>
                       </div>

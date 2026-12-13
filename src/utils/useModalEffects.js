@@ -7,6 +7,7 @@ export function useModalEffects(isOpen, onClose) {
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-open');
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && typeof onClose === 'function') {
@@ -18,6 +19,7 @@ export function useModalEffects(isOpen, onClose) {
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('modal-open');
     };
   }, [isOpen, onClose]);
 }
