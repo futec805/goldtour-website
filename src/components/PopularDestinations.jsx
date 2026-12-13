@@ -20,6 +20,22 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { countryGuideData } from '../data/countryGuideData';
+import { useModalEffects } from '../utils/useModalEffects';
+
+function formatCitiesCount(count, lang) {
+  if (lang === 'en') {
+    return `${count} ${count === 1 ? 'city' : 'cities'}`;
+  }
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return `${count} город`;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return `${count} города`;
+  return `${count} городов`;
+}
+
+function formatCityTemp(temp, lang) {
+  return lang === 'en' ? temp.replace(/вода/g, 'water') : temp;
+}
 
 export default function PopularDestinations({ onSelectTour }) {
   const { lang, t } = useLanguage();
@@ -32,6 +48,8 @@ export default function PopularDestinations({ onSelectTour }) {
 
   // Active enlarged photo for modal view (if user clicks any photo)
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+
+  useModalEffects(Boolean(lightboxPhoto), () => setLightboxPhoto(null));
 
   // References for smooth scrolling
   const countryHubRef = useRef(null);
@@ -165,7 +183,7 @@ export default function PopularDestinations({ onSelectTour }) {
                       <span className={`text-[10px] ${
                         isSelected ? 'text-gold-400' : 'text-slate-500'
                       }`}>
-                        {country.cities.length} {lang === 'ru' ? 'городов' : 'cities'}
+                        {formatCitiesCount(country.cities.length, lang)}
                       </span>
                     </div>
 
@@ -265,7 +283,7 @@ export default function PopularDestinations({ onSelectTour }) {
                 <div className="flex items-center gap-2">
                   <Compass size={18} className="text-gold-600" />
                   <h4 className="font-heading font-bold text-lg sm:text-xl text-navy-950">
-                    {lang === 'ru' ? `Знаменитые города ${t(activeCountry.name)}:` : `Famous Cities in ${t(activeCountry.name)}:`}
+                    {lang === 'ru' ? `Курорты и города (${t(activeCountry.name)}):` : `Famous Cities in ${t(activeCountry.name)}:`}
                   </h4>
                 </div>
                 <span className="text-xs text-slate-500">
@@ -295,20 +313,20 @@ export default function PopularDestinations({ onSelectTour }) {
                           loading="lazy" 
                         />
                         <div className="flex-1 min-w-0">
-                          <div className="flex items-center justify-between gap-1">
-                            <h5 className="font-heading font-bold text-sm text-navy-950 truncate">
+                          <div className="flex items-start justify-between gap-1.5">
+                            <h5 className="font-heading font-bold text-sm text-navy-950 leading-snug line-clamp-2">
                               {t(city.name)}
                             </h5>
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">
-                              {city.temp}
+                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0">
+                              {formatCityTemp(city.temp, lang)}
                             </span>
                           </div>
-                          <p className="text-[11px] text-slate-500 truncate mt-0.5">
+                          <p className="text-[11px] text-slate-500 line-clamp-2 mt-0.5">
                             {t(city.tag)}
                           </p>
-                          <div className="flex items-center justify-between mt-1 text-[11px] text-gold-600 font-semibold">
-                            <span>{isCityActive ? (lang === 'ru' ? '● Открыт' : '● Selected') : (lang === 'ru' ? 'Подробнее →' : 'View →')}</span>
-                            <span className="text-slate-400 font-normal">✈ {t(city.flight)}</span>
+                          <div className="flex items-center justify-between gap-2 mt-1.5 text-[11px] text-gold-600 font-semibold">
+                            <span className="shrink-0">{isCityActive ? (lang === 'ru' ? '● Открыт' : '● Selected') : (lang === 'ru' ? 'Подробнее →' : 'View →')}</span>
+                            <span className="text-slate-400 font-normal truncate">✈ {t(city.flight)}</span>
                           </div>
                         </div>
                       </div>
@@ -336,11 +354,11 @@ export default function PopularDestinations({ onSelectTour }) {
                           ✈ {t(activeCity.flight)}
                         </span>
                         <span className="text-xs text-amber-600 font-bold">
-                          ☀️ {activeCity.temp}
+                          ☀️ {formatCityTemp(activeCity.temp, lang)}
                         </span>
                       </div>
                       <h4 className="font-heading font-bold text-2xl text-navy-950">
-                        {t(activeCity.name)} ({t(activeCountry.name)})
+                        {t(activeCity.name)} · {t(activeCountry.name)}
                       </h4>
                     </div>
 
@@ -357,7 +375,7 @@ export default function PopularDestinations({ onSelectTour }) {
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy-950 hover:bg-navy-900 text-gold-400 font-bold text-xs shadow-sm transition-all"
                       >
                         <MessageCircle size={14} />
-                        <span>{lang === 'ru' ? `Узнать подробнее о ${t(activeCity.name)}` : `Inquire about ${t(activeCity.name)}`}</span>
+                        <span>{lang === 'ru' ? `Заявка: ${t(activeCity.name)}` : `Inquire about ${t(activeCity.name)}`}</span>
                       </button>
                     </div>
                   </div>
@@ -419,7 +437,7 @@ export default function PopularDestinations({ onSelectTour }) {
                   <div>
                     <div className="flex items-center gap-1.5 text-xs font-bold text-navy-950 uppercase tracking-wider mb-3">
                       <Sparkles size={14} className="text-gold-500" />
-                      <span>{lang === 'ru' ? `Главные достопримечательности города ${t(activeCity.name)}:` : `Top Tourist Sights in ${t(activeCity.name)}:`}</span>
+                      <span>{lang === 'ru' ? `Главные достопримечательности (${t(activeCity.name)}):` : `Top Tourist Sights in ${t(activeCity.name)}:`}</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -432,7 +450,7 @@ export default function PopularDestinations({ onSelectTour }) {
                             <span className="w-6 h-6 rounded-full bg-gold-500/15 text-gold-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
                               {aIdx + 1}
                             </span>
-                            <h6 className="font-heading font-bold text-xs sm:text-sm text-navy-950 truncate">
+                            <h6 className="font-heading font-bold text-xs sm:text-sm text-navy-950 leading-snug">
                               {t(att.name)}
                             </h6>
                           </div>
@@ -459,7 +477,7 @@ export default function PopularDestinations({ onSelectTour }) {
       {lightboxPhoto && (
         <div 
           onClick={() => setLightboxPhoto(null)}
-          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer animate-fadeIn"
+          className="fixed inset-0 z-[10000] isolate bg-black/90 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer animate-fadeIn"
         >
           <button
             onClick={() => setLightboxPhoto(null)}

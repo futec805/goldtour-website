@@ -3,6 +3,7 @@ import { X, CheckCircle, Moon, Utensils } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
+import { useModalEffects } from '../utils/useModalEffects';
 
 export default function BookingModal({ isOpen, onClose, tour }) {
   const { t } = useLanguage();
@@ -11,6 +12,8 @@ export default function BookingModal({ isOpen, onClose, tour }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+
+  useModalEffects(isOpen, onClose);
 
   useEffect(() => {
     if (!isOpen) {
@@ -68,12 +71,12 @@ export default function BookingModal({ isOpen, onClose, tour }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[10000] isolate flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
-      <div className="relative bg-navy-900 border border-white/10 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl overflow-hidden"
+      <div className="relative bg-navy-900 border border-white/10 rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
            onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 text-white/50 hover:text-white transition-colors">
           <X size={20} />
         </button>
 
@@ -93,12 +96,12 @@ export default function BookingModal({ isOpen, onClose, tour }) {
 
             {/* Tour summary card */}
             {tour && (
-              <div className="bg-white/5 border border-white/10 rounded-xl p-4 mb-6 flex items-center justify-between">
-                <div>
+              <div className="bg-white/5 border border-white/10 rounded-xl p-4 mb-6 flex items-center justify-between gap-3">
+                <div className="min-w-0">
                   <div className="text-white text-sm font-semibold">
                     {typeof tour.location === 'object' ? t(tour.location) : (tour.location || (typeof tour.description === 'object' ? t(tour.description) : ''))}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-white/60 mt-1">
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-white/60 mt-1">
                     {tour.nights && (
                       <span className="flex items-center gap-1">
                         <Moon size={12} className="text-gold-400" /> {tour.nights} {t({ ru: 'ночей', en: 'nights' })}
@@ -111,10 +114,14 @@ export default function BookingModal({ isOpen, onClose, tour }) {
                     )}
                   </div>
                 </div>
-                <div className="text-right">
-                  <div className="text-xs text-white/50">{t(bookingModal.priceLabel)}</div>
-                  <div className="text-lg font-heading font-black text-gold-400">
-                    {typeof tour.price === 'object' ? t(tour.price) : (tour.price || t(tour.priceFrom) || 'По запросу')}
+                <div className="text-right shrink-0">
+                  <div className="text-xs text-white/50">
+                    {getTourPrice() === 'По запросу' || getTourPrice() === 'On request'
+                      ? t({ ru: 'Стоимость', en: 'Price' })
+                      : t(bookingModal.priceLabel)}
+                  </div>
+                  <div className="text-base sm:text-lg font-heading font-black text-gold-400 whitespace-nowrap">
+                    {getTourPrice()}
                   </div>
                 </div>
               </div>

@@ -193,7 +193,7 @@ export const siteContent = {
 
   // ─── Hot Tours ───
   hotTours: {
-    sectionTitle: { ru: '🔥 Горящие туры', en: '🔥 Hot Deals' },
+    sectionTitle: { ru: 'Горящие туры', en: 'Hot Deals' },
     sectionSubtitle: {
       ru: 'Лучшие предложения с максимальными скидками. Вылет в ближайшие дни!',
       en: 'Best offers with maximum discounts. Departing within days!',

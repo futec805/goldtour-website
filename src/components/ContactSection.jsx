@@ -188,27 +188,27 @@ export default function ContactSection() {
 
             {/* Interactive Office Map preview card */}
             <div className="rounded-3xl overflow-hidden border border-white/10 bg-gradient-to-br from-navy-900 to-navy-950 p-6 shadow-xl relative">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div className="flex items-center gap-2 text-white font-heading font-bold text-sm">
-                  <Navigation size={16} className="text-gold-400" />
+                  <Navigation size={16} className="text-gold-400 shrink-0" />
                   {t({ ru: 'Как добраться до офиса', en: 'How to Reach the Office' })}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <a
                     href="https://yandex.ru/maps/?text=Кстово+ул+Чванова+26"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 px-3 py-1.5 rounded-full font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 whitespace-nowrap text-xs bg-gold-500/20 hover:bg-gold-500 text-gold-300 hover:text-navy-950 px-3 py-1.5 rounded-full font-semibold transition-colors"
                   >
-                    Яндекс.Карты ↗
+                    {t({ ru: 'Яндекс.Карты', en: 'Yandex Maps' })} ↗
                   </a>
                   <a
                     href="https://2gis.ru/n_novgorod/search/Кстово+Чванова+26"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs bg-white/10 hover:bg-white text-white/70 hover:text-navy-950 px-3 py-1.5 rounded-full font-semibold transition-colors"
+                    className="inline-flex items-center gap-1 whitespace-nowrap text-xs bg-white/10 hover:bg-white text-white/70 hover:text-navy-950 px-3 py-1.5 rounded-full font-semibold transition-colors"
                   >
-                    2ГИС ↗
+                    {t({ ru: '2ГИС', en: '2GIS' })} ↗
                   </a>
                 </div>
               </div>
@@ -225,7 +225,7 @@ export default function ContactSection() {
               </div>
 
               {/* Map embed / preview */}
-              <div className="h-44 rounded-2xl overflow-hidden border border-white/10 bg-slate-900 relative">
+              <div className="h-44 rounded-2xl overflow-hidden border border-white/10 bg-slate-900 relative isolate">
                 <iframe
                   title="Office Map"
                   src="https://www.openstreetmap.org/export/embed.html?bbox=44.1850%2C56.1450%2C44.2050%2C56.1580&amp;layer=mapnik&amp;marker=56.1513%2C44.1956"
@@ -233,7 +233,7 @@ export default function ContactSection() {
                   loading="lazy"
                 />
                 <div className="absolute top-2 left-2 bg-navy-950/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] text-gold-400 font-bold border border-white/10">
-                  📍 Кстово, ул. Чванова, 26
+                  📍 {t({ ru: 'г. Кстово, ул. Чванова, д. 26', en: 'Kstovo, 26 Chvanova St.' })}
                 </div>
               </div>
             </div>

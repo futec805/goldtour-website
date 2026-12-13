@@ -1,13 +1,16 @@
 import { X, Sun, Plane, ShieldCheck, Check, ArrowRight, Star, Heart } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useModalEffects } from '../utils/useModalEffects';
 
 export default function DestinationModal({ isOpen, onClose, destination, onBook }) {
   const { t, lang } = useLanguage();
 
+  useModalEffects(isOpen, onClose);
+
   if (!isOpen || !destination) return null;
 
   return (
-    <div className="fixed inset-0 z-[125] flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[10000] isolate flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
 
       <div

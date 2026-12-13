@@ -16,6 +16,9 @@ export default function Services({ onSelectTour }) {
             <Briefcase size={16} />
             {t(services.sectionTitle)}
           </div>
+          <h2 className="font-heading font-bold text-3xl sm:text-4xl text-white mb-3">
+            {t({ ru: 'Полный спектр туристических услуг', en: 'Full-Service Travel Concierge' })}
+          </h2>
           <p className="text-white/50 max-w-xl mx-auto">
             {t(services.sectionSubtitle)}
           </p>

@@ -3,6 +3,7 @@ import { X, Phone } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
+import { useModalEffects } from '../utils/useModalEffects';
 
 export default function CallbackModal({ isOpen, onClose }) {
   const { t } = useLanguage();
@@ -10,6 +11,8 @@ export default function CallbackModal({ isOpen, onClose }) {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+
+  useModalEffects(isOpen, onClose);
 
   useEffect(() => {
     if (!isOpen) {
@@ -37,12 +40,12 @@ export default function CallbackModal({ isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-center justify-center p-4"
+    <div className="fixed inset-0 z-[10000] isolate flex items-center justify-center p-4"
          onClick={onClose}>
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <div className="relative bg-navy-900 border border-white/10 rounded-2xl p-8 max-w-md w-full shadow-2xl"
            onClick={(e) => e.stopPropagation()}>
-        <button onClick={onClose} className="absolute top-4 right-4 text-white/50 hover:text-white">
+        <button type="button" onClick={onClose} aria-label="Close" className="absolute top-4 right-4 text-white/50 hover:text-white">
           <X size={20} />
         </button>
 

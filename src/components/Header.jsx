@@ -56,7 +56,7 @@ export default function Header() {
             <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
                className="flex items-center gap-1.5 hover:text-blue-400 transition-colors">
               <span className="inline-flex items-center justify-center rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-black text-blue-300">VK</span>
-              {t({ ru: 'ВКонтакте', en: 'VK' })}
+              {t({ ru: 'ВКонтакте', en: 'VKontakte' })}
             </a>
             <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 hover:text-gold-400 transition-colors">
               <Phone size={14} /> {company.phone}
@@ -138,7 +138,7 @@ export default function Header() {
               </a>
               <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
                  className="flex items-center justify-center gap-1.5 bg-blue-600 text-white py-2.5 rounded-full font-medium text-xs">
-                <span className="font-black text-[11px]">VK</span> {t({ ru: 'ВКонтакте', en: 'VK' })}
+                <span className="font-black text-[11px]">VK</span> {t({ ru: 'ВКонтакте', en: 'VKontakte' })}
               </a>
             </div>
             <button onClick={() => { setCallbackOpen(true); setMobileOpen(false); }}

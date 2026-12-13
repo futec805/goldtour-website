@@ -4,6 +4,16 @@ import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
 
+const MEAL_PLAN_EN = {
+  'Все включено (AI)': 'All Inclusive (AI)',
+  'Ультра все включено (UAI)': 'Ultra All Inclusive (UAI)',
+  'Завтрак + ужин (HB)': 'Half Board (HB)',
+  'Завтраки (BB)': 'Breakfast (BB)',
+};
+
+const localizeMealPlan = (mealPlan, lang) =>
+  lang === 'en' ? (MEAL_PLAN_EN[mealPlan] || mealPlan) : mealPlan;
+
 const BASE = import.meta.env.BASE_URL ? (import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`) : '/';
 
 const SAMPLE_RESULTS = [
@@ -231,7 +241,7 @@ export default function TourSearch({ onSelectTour }) {
                 }`}
               >
                 <Sparkles size={14} className={activeTab === 'tourvisor' ? 'text-gold-400' : 'text-slate-400'} />
-                <span>{lang === 'ru' ? '🌐 Модуль Турвизор (Live)' : '🌐 Tourvisor Engine (Live)'}</span>
+                <span>{lang === 'ru' ? 'Модуль Турвизор (Live)' : 'Tourvisor Engine (Live)'}</span>
               </button>
               <button
                 onClick={() => setActiveTab('interactive')}
@@ -242,7 +252,7 @@ export default function TourSearch({ onSelectTour }) {
                 }`}
               >
                 <Filter size={14} className={activeTab === 'interactive' ? 'text-gold-400' : 'text-slate-400'} />
-                <span>{lang === 'ru' ? '⚡ Быстрый каталог предложений' : '⚡ Quick Deals Catalog'}</span>
+                <span>{lang === 'ru' ? 'Быстрый каталог туров' : 'Quick Deals Catalog'}</span>
               </button>
             </div>
           </div>
@@ -251,8 +261,7 @@ export default function TourSearch({ onSelectTour }) {
         {/* ======================================================== */}
         {/* TAB 1: LIVE TOURVISOR ENGINE                             */}
         {/* ======================================================== */}
-        {activeTab === 'tourvisor' && (
-          <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div className={activeTab === 'tourvisor' ? 'bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden isolate' : 'hidden'}>
             
             {/* Top Engine Status Bar */}
             <div className="bg-gradient-to-r from-navy-950 to-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
@@ -354,7 +363,6 @@ export default function TourSearch({ onSelectTour }) {
             </div>
 
           </div>
-        )}
 
         {/* ======================================================== */}
         {/* TAB 2: QUICK DEALS CATALOG                               */}
@@ -374,9 +382,9 @@ export default function TourSearch({ onSelectTour }) {
                     onChange={(e) => setDeparture(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-navy-900 font-medium focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"
                   >
-                    <option value="nn">Нижний Новгород (GOJ)</option>
-                    <option value="mow">Москва (все аэропорты)</option>
-                    <option value="kzn">Казань (KZN)</option>
+                    <option value="nn">{t({ ru: 'Нижний Новгород (GOJ)', en: 'Nizhny Novgorod (GOJ)' })}</option>
+                    <option value="mow">{t({ ru: 'Москва (все аэропорты)', en: 'Moscow (All Airports)' })}</option>
+                    <option value="kzn">{t({ ru: 'Казань (KZN)', en: 'Kazan (KZN)' })}</option>
                   </select>
                 </div>
 
@@ -392,12 +400,12 @@ export default function TourSearch({ onSelectTour }) {
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-navy-900 font-medium focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"
                   >
                     <option value="all">{t({ ru: 'Все направления', en: 'All Destinations' })}</option>
-                    <option value="Египет">Египет 🇪🇬 (Egypt)</option>
-                    <option value="Турция">Турция 🇹🇷 (Turkey)</option>
-                    <option value="ОАЭ">ОАЭ 🇦🇪 (UAE)</option>
-                    <option value="Таиланд">Таиланд 🇹🇭 (Thailand)</option>
-                    <option value="Мальдивы">Мальдивы 🇲🇻 (Maldives)</option>
-                    <option value="Китай">Китай, Хайнань 🇨🇳 (China)</option>
+                    <option value="Египет">{t({ ru: 'Египет', en: 'Egypt' })}</option>
+                    <option value="Турция">{t({ ru: 'Турция', en: 'Turkey' })}</option>
+                    <option value="ОАЭ">{t({ ru: 'ОАЭ', en: 'UAE' })}</option>
+                    <option value="Таиланд">{t({ ru: 'Таиланд', en: 'Thailand' })}</option>
+                    <option value="Мальдивы">{t({ ru: 'Мальдивы', en: 'Maldives' })}</option>
+                    <option value="Китай">{t({ ru: 'Китай, Хайнань', en: 'China (Hainan)' })}</option>
                   </select>
                 </div>
 
@@ -412,9 +420,9 @@ export default function TourSearch({ onSelectTour }) {
                     onChange={(e) => setNights(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-navy-900 font-medium focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"
                   >
-                    <option value="6-8">6 – 8 ночей</option>
-                    <option value="7-10">7 – 10 ночей</option>
-                    <option value="11-14">11 – 14 ночей</option>
+                    <option value="6-8">{t({ ru: '6 – 8 ночей', en: '6 – 8 nights' })}</option>
+                    <option value="7-10">{t({ ru: '7 – 10 ночей', en: '7 – 10 nights' })}</option>
+                    <option value="11-14">{t({ ru: '11 – 14 ночей', en: '11 – 14 nights' })}</option>
                   </select>
                 </div>
 
@@ -429,10 +437,10 @@ export default function TourSearch({ onSelectTour }) {
                     onChange={(e) => setTravelers(e.target.value)}
                     className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-3 text-sm text-navy-900 font-medium focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"
                   >
-                    <option value="2">2 взрослых (2 Adults)</option>
-                    <option value="1">1 взрослый (1 Adult)</option>
-                    <option value="2+1">2 взр. + 1 ребёнок (Family)</option>
-                    <option value="2+2">2 взр. + 2 детей (Family+)</option>
+                    <option value="2">{t({ ru: '2 взрослых', en: '2 Adults' })}</option>
+                    <option value="1">{t({ ru: '1 взрослый', en: '1 Adult' })}</option>
+                    <option value="2+1">{t({ ru: '2 взр. + 1 ребёнок', en: '2 Adults + 1 Child' })}</option>
+                    <option value="2+2">{t({ ru: '2 взр. + 2 детей', en: '2 Adults + 2 Children' })}</option>
                   </select>
                 </div>
 
@@ -479,23 +487,23 @@ export default function TourSearch({ onSelectTour }) {
                           {tour.nights} {t({ ru: 'ночей', en: 'nights' })}
                         </div>
                         <div className="absolute bottom-3 left-3 right-3 text-white">
-                          <div className="text-xs text-slate-300">{tour.country} • {tour.resort}</div>
+                          <div className="text-xs text-slate-300">{lang === 'ru' ? tour.country : tour.countryEn} • {tour.resort}</div>
                           <h4 className="font-heading font-bold text-base truncate">{tour.hotel}</h4>
                         </div>
                       </div>
 
                       <div className="px-4 pt-3 pb-1 flex flex-wrap gap-1.5 text-[11px] text-slate-600">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 font-medium">{tour.mealPlan}</span>
+                        <span className="px-2 py-0.5 rounded-md bg-slate-100 font-medium">{localizeMealPlan(tour.mealPlan, lang)}</span>{' '}
                         <span className="px-2 py-0.5 rounded-md bg-slate-100 font-medium">{lang === 'ru' ? tour.dates : tour.datesEn}</span>
                       </div>
                     </div>
 
-                    <div className="p-4 flex items-center justify-between border-t border-slate-100 mt-2">
+                    <div className="p-4 flex items-center justify-between gap-2 border-t border-slate-100 mt-2">
                       <div>
                         <div className="text-xs text-slate-400">{lang === 'ru' ? tour.departure : tour.departureEn}</div>
                         <div className="flex items-baseline gap-2">
-                          <div className="text-lg font-bold text-navy-950">{tour.price}</div>
-                          {tour.oldPrice && <span className="text-xs text-slate-400 line-through">{tour.oldPrice}</span>}
+                          <div className="text-lg font-bold text-navy-950 whitespace-nowrap">{tour.price}</div>
+                          {tour.oldPrice && <span className="text-xs text-slate-400 line-through whitespace-nowrap">{tour.oldPrice}</span>}
                         </div>
                       </div>
                       <button

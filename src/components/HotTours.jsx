@@ -24,7 +24,7 @@ export default function HotTours({ onSelectTour }) {
   });
 
   return (
-    <section className="py-20 bg-white">
+    <section id="hot-tours" className="scroll-mt-20 py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section heading */}
         <div className="text-center mb-10">
@@ -76,7 +76,7 @@ export default function HotTours({ onSelectTour }) {
                       e.currentTarget.style.display = 'none';
                     }}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/35 to-black/30" />
 
                   {/* Discount badge */}
                   <div className="absolute top-3 left-3 bg-red-500 text-white font-black text-xs px-3 py-1.5 rounded-full flex items-center gap-1 shadow-lg shadow-red-500/40 animate-pulse">

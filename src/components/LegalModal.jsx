@@ -1,10 +1,13 @@
 import { X, Shield } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
+import { useModalEffects } from '../utils/useModalEffects';
 
 export default function LegalModal({ isOpen, onClose, type = 'privacy' }) {
   const { t } = useLanguage();
   const { legal } = siteContent;
+
+  useModalEffects(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -13,7 +16,7 @@ export default function LegalModal({ isOpen, onClose, type = 'privacy' }) {
   const content = isPrivacy ? t(legal.privacyText) : t(legal.fz152Text);
 
   return (
-    <div className="fixed inset-0 z-[130] flex items-center justify-center p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-[10000] isolate flex items-center justify-center p-4" onClick={onClose}>
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" />
 
       <div className="relative bg-navy-900 border border-white/10 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[85vh] flex flex-col"
@@ -27,7 +30,7 @@ export default function LegalModal({ isOpen, onClose, type = 'privacy' }) {
               {title}
             </h3>
           </div>
-          <button onClick={onClose} className="text-white/50 hover:text-white p-1 transition-colors">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-white/50 hover:text-white p-1 transition-colors">
             <X size={20} />
           </button>
         </div>

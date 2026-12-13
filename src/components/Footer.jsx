@@ -27,7 +27,7 @@ export default function Footer({ onOpenLegal }) {
 
   return (
     <footer className="bg-navy-950 border-t border-white/10 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-14">
+      <div className="max-w-7xl mx-auto px-4 pt-14 pb-24 sm:pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand & Mission */}
           <div>

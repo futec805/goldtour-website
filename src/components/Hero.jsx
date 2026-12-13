@@ -124,7 +124,7 @@ export default function Hero() {
       </div>
 
       {/* Multi-Photo Gallery Strip */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 pb-24 sm:pb-28">
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 pb-20 sm:pb-24">
         <div className="flex items-center justify-between mb-3 px-1">
           <span className="text-xs font-semibold uppercase tracking-wider text-white/60">
             {t({ ru: 'Популярные курорты — нажмите на фото', en: 'Featured Resorts — Click to Preview' })}
@@ -149,7 +149,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 md:pb-0 md:grid md:grid-cols-5 md:overflow-visible">
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -157,7 +157,7 @@ export default function Hero() {
                 key={slide.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`group relative h-24 sm:h-28 rounded-2xl overflow-hidden text-left transition-all duration-300 border ${
+                className={`group relative min-w-[145px] sm:min-w-[175px] md:min-w-0 shrink-0 snap-start h-24 sm:h-28 rounded-2xl overflow-hidden text-left transition-all duration-300 border ${
                   isActive
                     ? 'ring-2 ring-gold-400 border-gold-400 scale-[1.03] shadow-xl shadow-gold-500/20'
                     : 'border-white/20 opacity-80 hover:opacity-100 hover:border-white/50'
