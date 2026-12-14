@@ -33,8 +33,6 @@ const localizeMealPlan = (mealPlan, lang) =>
 const localizeResort = (resort, lang) =>
   lang === 'en' ? (RESORT_EN[resort] || resort) : resort.replace(/\s*\([^)]+\)$/, '');
 
-const BASE = import.meta.env.BASE_URL ? (import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`) : '/';
-
 const SAMPLE_RESULTS = [
   {
     id: 1,
@@ -172,6 +170,7 @@ export default function TourSearch({ onSelectTour }) {
   const [travelers, setTravelers] = useState('2');
   const [meal, setMeal] = useState('all');
   const [searching, setSearching] = useState(false);
+  const [iframeExpanded, setIframeExpanded] = useState(false);
   const [filteredResults, setFilteredResults] = useState(SAMPLE_RESULTS);
 
   // Check if running on registered production domain
@@ -299,6 +298,17 @@ export default function TourSearch({ onSelectTour }) {
                   <Plane size={13} className="text-gold-400" />
                   {lang === 'ru' ? 'Вылеты: Н.Новгород & Москва' : 'Flights: Nizhny Novgorod & Moscow'}
                 </span>
+                {!isProductionDomain && (
+                  <button
+                    type="button"
+                    onClick={() => setIframeExpanded((prev) => !prev)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-xs transition-colors"
+                  >
+                    {iframeExpanded
+                      ? (lang === 'ru' ? 'Свернуть высоту' : 'Compact View')
+                      : (lang === 'ru' ? 'Увеличить окно' : 'Expand View')}
+                  </button>
+                )}
                 <a 
                   href="https://goldtour-nn.ru/podbor-tura" 
                   target="_blank" 
@@ -313,11 +323,11 @@ export default function TourSearch({ onSelectTour }) {
 
             {/* Tourvisor Engine: Native on goldtour-nn.ru, Component iframe on staging/GitHub */}
             {isProductionDomain ? (
-              <div className="p-4 sm:p-6 min-h-[500px]">
+              <div className="p-4 sm:p-6 min-h-[220px]">
                 <div className="tv-search-form tv-moduleid-9975387"></div>
               </div>
             ) : (
-              <div className="relative min-h-[750px] sm:min-h-[880px] w-full bg-white overflow-x-auto">
+              <div className={`relative w-full bg-white overflow-x-auto transition-all duration-300 ${iframeExpanded ? 'h-[860px] lg:h-[920px]' : 'h-[470px] sm:h-[420px] lg:h-[430px]'}`}>
                 {!iframeLoaded && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-10 p-6 text-center">
                     <div className="w-10 h-10 border-4 border-gold-500 border-t-transparent rounded-full animate-spin mb-4" />
@@ -336,7 +346,7 @@ export default function TourSearch({ onSelectTour }) {
                 <iframe
                   src="https://goldtour-nn.ru/podbor-tura?tmpl=component"
                   title="Tourvisor Live Search Engine"
-                  className="w-full min-h-[820px] lg:min-h-[920px] border-0"
+                  className="block w-full h-full border-0"
                   onLoad={() => setIframeLoaded(true)}
                 />
               </div>
