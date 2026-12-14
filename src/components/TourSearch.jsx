@@ -327,7 +327,7 @@ export default function TourSearch({ onSelectTour }) {
                 <div className="tv-search-form tv-moduleid-9975387"></div>
               </div>
             ) : (
-              <div className={`relative w-full bg-white overflow-x-auto transition-all duration-300 ${iframeExpanded ? 'h-[860px] lg:h-[920px]' : 'h-[470px] sm:h-[420px] lg:h-[430px]'}`}>
+              <div className={`relative w-full bg-white overflow-x-auto transition-all duration-300 ${iframeExpanded ? 'h-[860px] lg:h-[920px]' : 'h-[526px] sm:h-[515px]'}`}>
                 {!iframeLoaded && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-50 z-10 p-6 text-center">
                     <div className="w-10 h-10 border-4 border-gold-500 border-t-transparent rounded-full animate-spin mb-4" />
