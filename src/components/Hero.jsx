@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react';
 import { ChevronDown, MapPin, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
-
-const BASE = import.meta.env.BASE_URL ? (import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`) : '/';
+import maldivesImg from '../assets/destinations/maldives.jpg';
+import turkeyImg from '../assets/destinations/turkey.jpg';
+import uaeImg from '../assets/destinations/uae.jpg';
+import thailandImg from '../assets/destinations/thailand.jpg';
+import egyptImg from '../assets/destinations/egypt.jpg';
 
 const HERO_SLIDES = [
   {
@@ -11,45 +14,40 @@ const HERO_SLIDES = [
     flag: '🇲🇻',
     title: { ru: 'Мальдивы', en: 'Maldives' },
     caption: { ru: 'Бирюзовые лагуны и водные виллы', en: 'Turquoise lagoons & water villas' },
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920&auto=format&fit=crop&q=80',
-    thumb: `${BASE}images/destinations/maldives.jpg`,
-    fallback: `${BASE}images/destinations/maldives.jpg`,
+    image: maldivesImg,
+    thumb: maldivesImg,
   },
   {
     id: 'turkey',
     flag: '🇹🇷',
     title: { ru: 'Турция', en: 'Turkey' },
     caption: { ru: 'Анталья, Кемер и «Ультра всё включено»', en: 'Antalya, Kemer & Ultra All-Inclusive' },
-    image: `${BASE}images/destinations/turkey.jpg?v=2`,
-    thumb: `${BASE}images/destinations/turkey.jpg?v=2`,
-    fallback: `${BASE}images/destinations/turkey.jpg?v=2`,
+    image: turkeyImg,
+    thumb: turkeyImg,
   },
   {
     id: 'uae',
     flag: '🇦🇪',
     title: { ru: 'ОАЭ', en: 'UAE' },
     caption: { ru: 'Персидский залив и роскошь Дубая', en: 'Persian Gulf beaches & Dubai luxury' },
-    image: `${BASE}images/destinations/uae.jpg`,
-    thumb: `${BASE}images/destinations/uae.jpg`,
-    fallback: `${BASE}images/destinations/uae.jpg`,
+    image: uaeImg,
+    thumb: uaeImg,
   },
   {
     id: 'thailand',
     flag: '🇹🇭',
     title: { ru: 'Таиланд', en: 'Thailand' },
     caption: { ru: 'Тропические бухты Пхукета и Краби', en: 'Tropical bays of Phuket & Krabi' },
-    image: `${BASE}images/destinations/thailand.jpg`,
-    thumb: `${BASE}images/destinations/thailand.jpg`,
-    fallback: `${BASE}images/destinations/thailand.jpg`,
+    image: thailandImg,
+    thumb: thailandImg,
   },
   {
     id: 'egypt',
     flag: '🇪🇬',
     title: { ru: 'Египет', en: 'Egypt' },
     caption: { ru: 'Красное море и коралловые рифы круглый год', en: 'Red Sea & coral reefs year-round' },
-    image: `${BASE}images/destinations/egypt.jpg?v=2`,
-    thumb: `${BASE}images/destinations/egypt.jpg?v=2`,
-    fallback: `${BASE}images/destinations/egypt.jpg?v=2`,
+    image: egyptImg,
+    thumb: egyptImg,
   },
 ];
 
@@ -88,11 +86,6 @@ export default function Hero() {
               idx === activeIndex ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
             }`}
             style={{ transitionProperty: 'opacity, transform', transitionDuration: '1000ms, 6000ms' }}
-            onError={(e) => {
-              if (e.currentTarget.src !== slide.fallback) {
-                e.currentTarget.src = slide.fallback;
-              }
-            }}
           />
         ))}
         <div className="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/55 to-navy-950/95" />

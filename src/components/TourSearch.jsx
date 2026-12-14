@@ -3,6 +3,12 @@ import { Search, MapPin, Calendar, Users, Moon, Sparkles, Filter, Check, Plane, 
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
+import egyptImg from '../assets/destinations/egypt.jpg';
+import turkeyImg from '../assets/destinations/turkey.jpg';
+import uaeImg from '../assets/destinations/uae.jpg';
+import thailandImg from '../assets/destinations/thailand.jpg';
+import maldivesImg from '../assets/destinations/maldives.jpg';
+import hainanImg from '../assets/destinations/hainan.jpg';
 
 const MEAL_PLAN_EN = {
   'Все включено (AI)': 'All Inclusive (AI)',
@@ -46,7 +52,7 @@ const SAMPLE_RESULTS = [
     price: '54 800 ₽',
     oldPrice: '72 000 ₽',
     operator: 'Coral Travel',
-    image: `${BASE}images/destinations/egypt.jpg?v=2`,
+    image: egyptImg,
     tags: ['Первая линия', 'Собственный пляж', 'Песчаный вход']
   },
   {
@@ -65,7 +71,7 @@ const SAMPLE_RESULTS = [
     price: '68 400 ₽',
     oldPrice: '89 000 ₽',
     operator: 'Anex Tour',
-    image: `${BASE}images/destinations/turkey.jpg?v=2`,
+    image: turkeyImg,
     tags: ['Подогреваемый бассейн', 'Премиум сервис']
   },
   {
@@ -84,7 +90,7 @@ const SAMPLE_RESULTS = [
     price: '79 500 ₽',
     oldPrice: '105 000 ₽',
     operator: 'Pegas Touristik',
-    image: `${BASE}images/destinations/uae.jpg`,
+    image: uaeImg,
     tags: ['Оманский залив', 'Горный пейзаж']
   },
   {
@@ -103,7 +109,7 @@ const SAMPLE_RESULTS = [
     price: '98 000 ₽',
     oldPrice: '135 000 ₽',
     operator: 'Fun&Sun',
-    image: `${BASE}images/destinations/thailand.jpg`,
+    image: thailandImg,
     tags: ['Пляж Карон', 'Аквапарк для детей']
   },
   {
@@ -122,7 +128,7 @@ const SAMPLE_RESULTS = [
     price: '148 000 ₽',
     oldPrice: '195 000 ₽',
     operator: 'Biblio Globus',
-    image: `${BASE}images/destinations/maldives.jpg`,
+    image: maldivesImg,
     tags: ['Водная вилла', 'Домашний риф']
   },
   {
@@ -141,7 +147,7 @@ const SAMPLE_RESULTS = [
     price: '84 900 ₽',
     oldPrice: '112 000 ₽',
     operator: 'Coral Travel',
-    image: `${BASE}images/destinations/hainan.jpg`,
+    image: hainanImg,
     tags: ['Аквапарк Aquaventure', 'Океанариум']
   }
 ];
