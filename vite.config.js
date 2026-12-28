@@ -49,6 +49,13 @@ function goldtourEmbedLoaderPlugin() {
       if (legacyTv[k].parentNode) legacyTv[k].parentNode.removeChild(legacyTv[k]);
     }
 
+    // If the server-rendered #root (with SEO markup) is nested inside Joomla wrappers,
+    // lift it to be a direct child of <body> so hiding legacy wrappers never hides the app.
+    var existingRoot = document.getElementById("root");
+    if (existingRoot && existingRoot.parentNode !== document.body) {
+      document.body.insertBefore(existingRoot, document.body.firstChild);
+    }
+
     var children = Array.prototype.slice.call(document.body.children);
     for (var j = 0; j < children.length; j++) {
       var el = children[j];
