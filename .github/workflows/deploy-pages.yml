@@ -1,0 +1,46 @@
+name: Build and Deploy Website
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '.github/state/**'
+      - 'docs/**'
+  workflow_dispatch:
+
+concurrency:
+  group: website-gh-pages-deploy
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle and embed-loader.js
+        run: |
+          npm run build
+          test -f dist/embed-loader.js
+          head -n 10 dist/embed-loader.js
+
+      - name: Deploy dist to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          enable_jekyll: false

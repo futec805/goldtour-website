@@ -179,21 +179,43 @@ export default function TourSearch({ onSelectTour }) {
 
   // Trigger native TV modules when on registered domain
   useEffect(() => {
-    if (isProductionDomain) {
-      if (!document.getElementById('tv-init-script')) {
-        const s = document.createElement('script');
-        s.id = 'tv-init-script';
-        s.src = 'https://tourvisor.ru/module/init.js';
-        s.type = 'text/javascript';
-        document.body.appendChild(s);
-      } else if (window.TV && typeof window.TV.loadModules === 'function') {
+    if (!isProductionDomain) return undefined;
+
+    const tryInit = () => {
+      const container = document.querySelector('.tv-moduleid-9975387');
+      if (container && container.children.length > 0) return true;
+      if (window.TV && typeof window.TV.loadModules === 'function') {
         try {
           window.TV.loadModules();
         } catch (e) {
           console.warn('TV error:', e);
         }
       }
+      return Boolean(container && container.children.length > 0);
+    };
+
+    if (!window.TV && !window.TVCoreLoad && !document.getElementById('tv-init-script')) {
+      const s = document.createElement('script');
+      s.id = 'tv-init-script';
+      s.src = 'https://tourvisor.ru/module/init.js';
+      s.type = 'text/javascript';
+      s.onload = () => {
+        tryInit();
+      };
+      document.body.appendChild(s);
+    } else {
+      tryInit();
     }
+
+    let attempts = 0;
+    const timer = setInterval(() => {
+      attempts += 1;
+      if (tryInit() || attempts >= 24) {
+        clearInterval(timer);
+      }
+    }, 250);
+
+    return () => clearInterval(timer);
   }, [activeTab, isProductionDomain]);
 
   // Filter logic for quick search
