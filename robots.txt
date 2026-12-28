@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Disallow: /administrator/
+Disallow: /cache/
+Disallow: /cli/
+Disallow: /includes/
+Disallow: /language/
+Disallow: /layouts/
+Disallow: /libraries/
+Disallow: /logs/
+Disallow: /tmp/
+
+User-agent: Yandex
+Allow: /
+Disallow: /administrator/
+Clean-param: tmpl /podbor-tura
+
+Host: https://goldtour-nn.ru
+Sitemap: https://goldtour-nn.ru/sitemap.xml
