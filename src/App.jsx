@@ -8,6 +8,7 @@ import HotTours from './components/HotTours';
 import Services from './components/Services';
 import HowWeWork from './components/HowWeWork';
 import Reviews from './components/Reviews';
+import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import BookingModal from './components/BookingModal';
@@ -40,6 +41,7 @@ function App() {
       <Services onSelectTour={handleSelectTour} />
       <HowWeWork />
       <Reviews />
+      <FaqSection />
       <ContactSection />
       <Footer onOpenLegal={handleOpenLegal} />
 

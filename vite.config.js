@@ -70,7 +70,47 @@ function goldtourEmbedLoaderPlugin() {
     var hideTag = document.getElementById("gt-hide-joomla");
     if (hideTag && hideTag.parentNode) hideTag.parentNode.removeChild(hideTag);
 
-    document.title = "Золотой тур — Туристическое агентство | Gold Tour Travel Agency";
+    // Remove generic Joomla placeholder Organization JSON-LD if present
+    var ldScripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var s = 0; s < ldScripts.length; s++) {
+      if (ldScripts[s].id !== "gt-seo-schema" && (ldScripts[s].textContent || "").indexOf("Туристическая компания") !== -1) {
+        if (ldScripts[s].parentNode) ldScripts[s].parentNode.removeChild(ldScripts[s]);
+      }
+    }
+
+    function setMeta(attr, key, val) {
+      var selector = 'meta[' + attr + '="' + key + '"]';
+      var m = document.querySelector(selector);
+      if (!m) {
+        m = document.createElement("meta");
+        m.setAttribute(attr, key);
+        document.head.appendChild(m);
+      }
+      m.setAttribute("content", val);
+    }
+
+    document.title = "Турагентство «Золотой тур» Кстово и Нижний Новгород — Поиск и подбор туров онлайн";
+    setMeta("name", "description", "Туристическое агентство «Золотой тур» (г. Кстово, ул. Чванова, д. 26). Онлайн-поиск и горящие туры из Нижнего Новгорода и Москвы по 80+ туроператорам: Турция, Египет, ОАЭ, Таиланд, Мальдивы, Хайнань. 0% скрытых комиссий.");
+    setMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1");
+    setMeta("name", "geo.region", "RU-NIZ");
+    setMeta("name", "geo.placename", "Кстово, Нижегородская область");
+    setMeta("name", "geo.position", "56.1513;44.1956");
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:locale", "ru_RU");
+    setMeta("property", "og:site_name", "Туристическое агентство «Золотой тур»");
+    setMeta("property", "og:url", "https://goldtour-nn.ru/");
+    setMeta("property", "og:title", "Турагентство «Золотой тур» Кстово и Нижний Новгород — Поиск туров онлайн");
+    setMeta("property", "og:description", "Поиск и бронирование туров по 80+ туроператорам с прямыми вылетами из Нижнего Новгорода и Москвы. Горящие путёвки до -30%, 0% скрытых комиссий.");
+    setMeta("property", "og:image", FAVICON_URL);
+
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) {
+      canon = document.createElement("link");
+      canon.rel = "canonical";
+      document.head.appendChild(canon);
+    }
+    canon.href = "https://goldtour-nn.ru/";
+
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = FAVICON_URL;
 
