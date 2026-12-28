@@ -16,16 +16,26 @@
       }
     }
 
-    var oldNodes = document.querySelectorAll(
-      'header.trvtmpl-header, main, footer, .trvtmpl-footer, [class^="trvtmpl-"], #system-message-container'
-    );
-    for (var j = 0; j < oldNodes.length; j++) {
-      if (oldNodes[j].parentNode) oldNodes[j].parentNode.removeChild(oldNodes[j]);
+    var legacyTv = document.querySelectorAll('.tv-search-form, .tv-free-button');
+    for (var k = 0; k < legacyTv.length; k++) {
+      if (legacyTv[k].parentNode) legacyTv[k].parentNode.removeChild(legacyTv[k]);
+    }
+
+    var children = Array.prototype.slice.call(document.body.children);
+    for (var j = 0; j < children.length; j++) {
+      var el = children[j];
+      var tag = (el.tagName || "").toUpperCase();
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || el.id === "root" || tag === "JDIV" || (el.id && el.id.indexOf("jdiv") === 0)) {
+        continue;
+      }
+      el.style.setProperty("display", "none", "important");
+      el.setAttribute("aria-hidden", "true");
     }
 
     document.documentElement.style.setProperty("font-size", "16px", "important");
     document.body.id = "";
     document.body.className = "bg-white text-slate-900";
+    document.body.style.setProperty("display", "block", "important");
     document.body.style.margin = "0";
     document.body.style.padding = "0";
 
