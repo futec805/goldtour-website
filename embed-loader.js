@@ -2,11 +2,142 @@
   if (window.__GOLDTOUR_SPA_MOUNTED__) return;
   window.__GOLDTOUR_SPA_MOUNTED__ = true;
 
-  var CSS_URL = "https://futec805.github.io/goldtour-website/assets/index-Z_vsxoTK.css";
-  var JS_URL = "https://futec805.github.io/goldtour-website/assets/index-DZ5mMXRf.js";
+  var CSS_URL = "https://futec805.github.io/goldtour-website/assets/index-TTDJIeUI.css";
+  var JS_URL = "https://futec805.github.io/goldtour-website/assets/index-Bq7_c_jd.js";
+  var PRELOAD_URLS = ["https://futec805.github.io/goldtour-website/assets/index-Bq7_c_jd.js"];
   var FAVICON_URL = "https://futec805.github.io/goldtour-website/images/logo.png";
+  var FONTS_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap";
 
+  var cssReady = false;
+  var appReady = Boolean(window.__GOLDTOUR_APP_READY__);
+  var domMounted = false;
+  var revealed = false;
+
+  // 1. Immediate cloak so legacy Joomla markup and SSR fallback text NEVER flash on reload
+  var docEl = document.documentElement;
+  docEl.classList.add("gt-js", "gt-booting");
+
+  var bootStyle = document.createElement("style");
+  bootStyle.id = "gt-boot-style";
+  bootStyle.textContent =
+    "html.gt-js #root .gt-ssr-seo{display:none!important}" +
+    "html.gt-booting,html.gt-booting body{margin:0!important;padding:0!important;background:#0B1120!important}" +
+    "html.gt-booting header.trvtmpl-header,html.gt-booting footer,html.gt-booting .trvtmpl-footer,html.gt-booting .trvtmpl-overlay{display:none!important}" +
+    "#gt-boot-splash{position:fixed;inset:0;z-index:2147483640;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#042f2e 0%,#0f172a 52%,#0b1120 100%);transition:opacity .2s ease-out,visibility .2s ease-out}" +
+    "#gt-boot-splash.gt-splash-hide{opacity:0;visibility:hidden;pointer-events:none}" +
+    "#gt-boot-ring{width:38px;height:38px;border-radius:9999px;border:3px solid rgba(245,158,11,.22);border-top-color:#f59e0b;animation:gt-spin .75s linear infinite}" +
+    "@keyframes gt-spin{to{transform:rotate(360deg)}}";
+  (document.head || docEl).appendChild(bootStyle);
+
+  function ensureSplash() {
+    if (!document.body || document.getElementById("gt-boot-splash") || revealed) return;
+    var splash = document.createElement("div");
+    splash.id = "gt-boot-splash";
+    splash.setAttribute("aria-hidden", "true");
+    var ring = document.createElement("div");
+    ring.id = "gt-boot-ring";
+    splash.appendChild(ring);
+    document.body.appendChild(splash);
+  }
+  ensureSplash();
+
+  // 2. Start downloading Fonts, Tailwind CSS, and JS module chunks immediately in parallel
+  function addHeadLink(rel, href, crossOrigin) {
+    var l = document.createElement("link");
+    l.rel = rel;
+    l.href = href;
+    if (crossOrigin !== undefined) l.crossOrigin = crossOrigin;
+    (document.head || docEl).appendChild(l);
+    return l;
+  }
+
+  addHeadLink("preconnect", "https://fonts.googleapis.com");
+  addHeadLink("preconnect", "https://fonts.gstatic.com", "anonymous");
+  addHeadLink("stylesheet", FONTS_URL);
+
+  for (var p = 0; p < PRELOAD_URLS.length; p++) {
+    addHeadLink("modulepreload", PRELOAD_URLS[p], "anonymous");
+  }
+
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.crossOrigin = "anonymous";
+  css.onload = function () {
+    cssReady = true;
+    tryReveal();
+  };
+  css.onerror = function () {
+    cssReady = true;
+    tryReveal();
+  };
+  css.href = CSS_URL;
+  (document.head || docEl).appendChild(css);
+
+  function loadJivoDeferred() {
+    setTimeout(function () {
+      if (!document.querySelector('script[src*="code.jivo.ru/widget/YZjrnFcJF2"]')) {
+        var jivo = document.createElement("script");
+        jivo.src = "https://code.jivo.ru/widget/YZjrnFcJF2";
+        jivo.async = true;
+        (document.head || docEl).appendChild(jivo);
+      }
+    }, 1200);
+  }
+
+  function revealApp() {
+    if (revealed) return;
+    revealed = true;
+
+    docEl.classList.remove("gt-booting");
+    docEl.style.setProperty("font-size", "16px", "important");
+
+    if (document.body) {
+      document.body.id = "";
+      document.body.className = "bg-white text-slate-900";
+      document.body.style.setProperty("display", "block", "important");
+      document.body.style.margin = "0";
+      document.body.style.padding = "0";
+    }
+
+    var earlyCloak = document.getElementById("gt-early-cloak");
+    if (earlyCloak && earlyCloak.parentNode) earlyCloak.parentNode.removeChild(earlyCloak);
+
+    var hideTag = document.getElementById("gt-hide-joomla");
+    if (hideTag && hideTag.parentNode) hideTag.parentNode.removeChild(hideTag);
+
+    var splash = document.getElementById("gt-boot-splash");
+    if (splash) {
+      splash.classList.add("gt-splash-hide");
+      setTimeout(function () {
+        if (splash.parentNode) splash.parentNode.removeChild(splash);
+      }, 240);
+    }
+
+    loadJivoDeferred();
+  }
+
+  function tryReveal() {
+    if (cssReady && appReady && domMounted) {
+      revealApp();
+    }
+  }
+
+  window.addEventListener("goldtour:ready", function () {
+    appReady = true;
+    tryReveal();
+  });
+
+  // Safety fallback so splash never stays up even on slow/flaky connections
+  setTimeout(function () {
+    cssReady = true;
+    appReady = true;
+    if (domMounted) revealApp();
+  }, 2400);
+
+  // 3. Clean legacy Joomla DOM wrappers & mount React entry module
   function mount() {
+    ensureSplash();
+
     var links = document.querySelectorAll('link[rel="stylesheet"]');
     for (var i = 0; i < links.length; i++) {
       var href = links[i].getAttribute("href") || "";
@@ -21,35 +152,34 @@
       if (legacyTv[k].parentNode) legacyTv[k].parentNode.removeChild(legacyTv[k]);
     }
 
-    // If the server-rendered #root (with SEO markup) is nested inside Joomla wrappers,
-    // lift it to be a direct child of <body> so hiding legacy wrappers never hides the app.
     var existingRoot = document.getElementById("root");
-    if (existingRoot && existingRoot.parentNode !== document.body) {
-      document.body.insertBefore(existingRoot, document.body.firstChild);
+    if (existingRoot) {
+      var ssrSeo = existingRoot.querySelector(".gt-ssr-seo");
+      if (ssrSeo && ssrSeo.parentNode) ssrSeo.parentNode.removeChild(ssrSeo);
+      if (existingRoot.parentNode !== document.body) {
+        document.body.insertBefore(existingRoot, document.body.firstChild);
+      }
     }
 
     var children = Array.prototype.slice.call(document.body.children);
     for (var j = 0; j < children.length; j++) {
       var el = children[j];
       var tag = (el.tagName || "").toUpperCase();
-      if (tag === "SCRIPT" || tag === "STYLE" || tag === "LINK" || el.id === "root" || tag === "JDIV" || (el.id && el.id.indexOf("jdiv") === 0)) {
+      if (
+        tag === "SCRIPT" ||
+        tag === "STYLE" ||
+        tag === "LINK" ||
+        el.id === "root" ||
+        el.id === "gt-boot-splash" ||
+        tag === "JDIV" ||
+        (el.id && el.id.indexOf("jdiv") === 0)
+      ) {
         continue;
       }
       el.style.setProperty("display", "none", "important");
       el.setAttribute("aria-hidden", "true");
     }
 
-    document.documentElement.style.setProperty("font-size", "16px", "important");
-    document.body.id = "";
-    document.body.className = "bg-white text-slate-900";
-    document.body.style.setProperty("display", "block", "important");
-    document.body.style.margin = "0";
-    document.body.style.padding = "0";
-
-    var hideTag = document.getElementById("gt-hide-joomla");
-    if (hideTag && hideTag.parentNode) hideTag.parentNode.removeChild(hideTag);
-
-    // Remove generic Joomla placeholder Organization JSON-LD if present
     var ldScripts = document.querySelectorAll('script[type="application/ld+json"]');
     for (var s = 0; s < ldScripts.length; s++) {
       if (ldScripts[s].id !== "gt-seo-schema" && (ldScripts[s].textContent || "").indexOf("Туристическая компания") !== -1) {
@@ -71,6 +201,7 @@
     document.title = "Турагентство «Золотой тур» Кстово и Нижний Новгород — Поиск и подбор туров онлайн";
     setMeta("name", "description", "Туристическое агентство «Золотой тур» (г. Кстово, ул. Чванова, д. 26). Онлайн-поиск и горящие туры из Нижнего Новгорода и Москвы по 80+ туроператорам: Турция, Египет, ОАЭ, Таиланд, Мальдивы, Хайнань. 0% скрытых комиссий.");
     setMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1");
+    setMeta("name", "theme-color", "#0B1120");
     setMeta("name", "geo.region", "RU-NIZ");
     setMeta("name", "geo.placename", "Кстово, Нижегородская область");
     setMeta("name", "geo.position", "56.1513;44.1956");
@@ -93,12 +224,6 @@
     var icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = FAVICON_URL;
 
-    var css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.crossOrigin = "anonymous";
-    css.href = CSS_URL;
-    document.head.appendChild(css);
-
     var root = document.getElementById("root");
     if (!root) {
       root = document.createElement("div");
@@ -112,21 +237,14 @@
     appScript.src = JS_URL;
     document.body.appendChild(appScript);
 
-    if (!document.querySelector('script[src*="code.jivo.ru/widget/YZjrnFcJF2"]')) {
-      var jivo = document.createElement("script");
-      jivo.src = "https://code.jivo.ru/widget/YZjrnFcJF2";
-      jivo.async = true;
-      document.head.appendChild(jivo);
-    }
-  }
-
-  function scheduleMount() {
-    setTimeout(mount, 0);
+    domMounted = true;
+    if (window.__GOLDTOUR_APP_READY__) appReady = true;
+    tryReveal();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scheduleMount);
+    document.addEventListener("DOMContentLoaded", mount);
   } else {
-    scheduleMount();
+    mount();
   }
 })();
