@@ -32,6 +32,17 @@ body.modal-open iframe {
   visibility: hidden !important;
 }
 
+/* Keep minimized JivoChat mobile launcher above the sticky mobile quick-contact bar */
+@media (max-width: 767px) {
+  #jvlabelWrap,
+  jdiv#jvlabelWrap,
+  jdiv[style*="bottom: 0px"],
+  jdiv[style*="bottom: 10px"],
+  jdiv[style*="bottom: 12px"] {
+    bottom: 64px !important;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
