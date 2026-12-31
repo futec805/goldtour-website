@@ -22,6 +22,7 @@ export default function Footer({ onOpenLegal }) {
     { label: t(nav.destinations), href: '#destinations' },
     { label: t(nav.services), href: '#services' },
     { label: t(nav.reviews), href: '#reviews' },
+    { label: t({ ru: 'Частые вопросы', en: 'FAQ' }), href: '#faq' },
     { label: t(nav.contacts), href: '#contacts' },
   ];
 

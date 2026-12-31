@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import { Menu, X, Phone, MessageCircle, Send, MessageSquare } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
-import CallbackModal from './CallbackModal';
 import { copyMaxNumber } from '../utils/maxMessenger';
 import logoImg from '../assets/logo.png';
+
+const CallbackModal = lazy(() => import('./CallbackModal'));
 
 export default function Header() {
   const { lang, toggleLang, t } = useLanguage();
@@ -25,6 +26,7 @@ export default function Header() {
     { label: t(nav.destinations), href: '#destinations' },
     { label: t(nav.services), href: '#services' },
     { label: t(nav.reviews), href: '#reviews' },
+    { label: t({ ru: 'Вопросы', en: 'FAQ' }), href: '#faq' },
     { label: t(nav.contacts), href: '#contacts' },
   ];
 
@@ -149,7 +151,11 @@ export default function Header() {
         )}
       </header>
 
-      <CallbackModal isOpen={callbackOpen} onClose={() => setCallbackOpen(false)} />
+      {callbackOpen && (
+        <Suspense fallback={null}>
+          <CallbackModal isOpen={callbackOpen} onClose={() => setCallbackOpen(false)} />
+        </Suspense>
+      )}
     </>
   );
 }

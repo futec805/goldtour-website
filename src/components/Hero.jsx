@@ -82,6 +82,8 @@ export default function Hero() {
             key={slide.id}
             src={slide.image}
             alt={t(slide.title)}
+            fetchPriority={idx === 0 ? 'high' : 'low'}
+            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
               idx === activeIndex ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
             }`}
@@ -159,6 +161,8 @@ export default function Hero() {
                 <img
                   src={slide.thumb}
                   alt={t(slide.title)}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/30 to-transparent" />

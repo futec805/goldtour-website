@@ -33,6 +33,32 @@ const localizeMealPlan = (mealPlan, lang) =>
 const localizeResort = (resort, lang) =>
   lang === 'en' ? (RESORT_EN[resort] || resort) : resort.replace(/\s*\([^)]+\)$/, '');
 
+const MONTHS_RU = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function buildUpcomingRange(offsetDays, nights) {
+  const start = new Date();
+  start.setDate(start.getDate() + offsetDays);
+  const end = new Date(start);
+  end.setDate(end.getDate() + nights);
+
+  const sDay = start.getDate();
+  const eDay = end.getDate();
+  const sMon = start.getMonth();
+  const eMon = end.getMonth();
+
+  const nightsLabelRu = nights >= 5 ? 'ночей' : 'ночи';
+  const ru =
+    sMon === eMon
+      ? `${sDay} – ${eDay} ${MONTHS_RU[eMon]} (${nights} ${nightsLabelRu})`
+      : `${sDay} ${MONTHS_RU[sMon]} – ${eDay} ${MONTHS_RU[eMon]} (${nights} ${nightsLabelRu})`;
+  const en =
+    sMon === eMon
+      ? `${MONTHS_EN[sMon]} ${sDay} – ${eDay} (${nights} nights)`
+      : `${MONTHS_EN[sMon]} ${sDay} – ${MONTHS_EN[eMon]} ${eDay} (${nights} nights)`;
+  return { ru, en };
+}
+
 const SAMPLE_RESULTS = [
   {
     id: 1,
@@ -44,8 +70,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Все включено (AI)',
     departure: 'Нижний Новгород (GOJ)',
     departureEn: 'Nizhny Novgorod (GOJ)',
-    dates: '12 – 19 дек (7 ночей)',
-    datesEn: 'Dec 12 – 19 (7 nights)',
+    ...(() => { const d = buildUpcomingRange(9, 7); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 7,
     price: '54 800 ₽',
     oldPrice: '72 000 ₽',
@@ -63,8 +88,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Ультра все включено (UAI)',
     departure: 'Нижний Новгород (GOJ)',
     departureEn: 'Nizhny Novgorod (GOJ)',
-    dates: '15 – 24 дек (9 ночей)',
-    datesEn: 'Dec 15 – 24 (9 nights)',
+    ...(() => { const d = buildUpcomingRange(12, 9); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 9,
     price: '68 400 ₽',
     oldPrice: '89 000 ₽',
@@ -82,8 +106,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Завтрак + ужин (HB)',
     departure: 'Москва (SVO)',
     departureEn: 'Moscow (SVO)',
-    dates: '10 – 17 дек (7 ночей)',
-    datesEn: 'Dec 10 – 17 (7 nights)',
+    ...(() => { const d = buildUpcomingRange(8, 7); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 7,
     price: '79 500 ₽',
     oldPrice: '105 000 ₽',
@@ -101,8 +124,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Завтраки (BB)',
     departure: 'Москва (DME)',
     departureEn: 'Moscow (DME)',
-    dates: '18 – 28 дек (10 ночей)',
-    datesEn: 'Dec 18 – 28 (10 nights)',
+    ...(() => { const d = buildUpcomingRange(14, 10); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 10,
     price: '98 000 ₽',
     oldPrice: '135 000 ₽',
@@ -120,8 +142,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Полный пансион (FB)',
     departure: 'Москва (SVO)',
     departureEn: 'Moscow (SVO)',
-    dates: '14 – 21 дек (7 ночей)',
-    datesEn: 'Dec 14 – 21 (7 nights)',
+    ...(() => { const d = buildUpcomingRange(11, 7); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 7,
     price: '148 000 ₽',
     oldPrice: '195 000 ₽',
@@ -139,8 +160,7 @@ const SAMPLE_RESULTS = [
     mealPlan: 'Завтраки (BB)',
     departure: 'Москва (SVO)',
     departureEn: 'Moscow (SVO)',
-    dates: '16 – 26 дек (10 ночей)',
-    datesEn: 'Dec 16 – 26 (10 nights)',
+    ...(() => { const d = buildUpcomingRange(15, 10); return { dates: d.ru, datesEn: d.en }; })(),
     nights: 10,
     price: '84 900 ₽',
     oldPrice: '112 000 ₽',
@@ -528,6 +548,8 @@ export default function TourSearch({ onSelectTour }) {
                         <img 
                           src={tour.image} 
                           alt={tour.hotel}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />

@@ -1,9 +1,8 @@
-import { useState } from 'react';
+import { useState, lazy, Suspense } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import TourSearch from './components/TourSearch';
-import PopularDestinations from './components/PopularDestinations';
 import HotTours from './components/HotTours';
 import Services from './components/Services';
 import HowWeWork from './components/HowWeWork';
@@ -11,8 +10,10 @@ import Reviews from './components/Reviews';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import BookingModal from './components/BookingModal';
-import LegalModal from './components/LegalModal';
+
+const PopularDestinations = lazy(() => import('./components/PopularDestinations'));
+const BookingModal = lazy(() => import('./components/BookingModal'));
+const LegalModal = lazy(() => import('./components/LegalModal'));
 
 function App() {
   const [selectedTour, setSelectedTour] = useState(null);
@@ -36,7 +37,9 @@ function App() {
       <Hero />
       <TrustBar />
       <TourSearch onSelectTour={handleSelectTour} />
-      <PopularDestinations onSelectTour={handleSelectTour} />
+      <Suspense fallback={<div className="py-20 bg-slate-50 min-h-[420px]" />}>
+        <PopularDestinations onSelectTour={handleSelectTour} />
+      </Suspense>
       <HotTours onSelectTour={handleSelectTour} />
       <Services onSelectTour={handleSelectTour} />
       <HowWeWork />
@@ -45,18 +48,26 @@ function App() {
       <ContactSection />
       <Footer onOpenLegal={handleOpenLegal} />
 
-      {/* Global Modals */}
-      <BookingModal
-        isOpen={isBookingOpen}
-        onClose={() => setIsBookingOpen(false)}
-        tour={selectedTour}
-      />
+      {/* Global Modals (loaded on demand) */}
+      {isBookingOpen && (
+        <Suspense fallback={null}>
+          <BookingModal
+            isOpen={isBookingOpen}
+            onClose={() => setIsBookingOpen(false)}
+            tour={selectedTour}
+          />
+        </Suspense>
+      )}
 
-      <LegalModal
-        isOpen={isLegalOpen}
-        onClose={() => setIsLegalOpen(false)}
-        type={legalType}
-      />
+      {isLegalOpen && (
+        <Suspense fallback={null}>
+          <LegalModal
+            isOpen={isLegalOpen}
+            onClose={() => setIsLegalOpen(false)}
+            type={legalType}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

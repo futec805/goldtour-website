@@ -407,8 +407,8 @@ export const siteContent = {
   // ─── Footer ───
   footer: {
     copyright: {
-      ru: '© 2026 Туристическое агентство «Золотой тур». Все права защищены.',
-      en: '© 2026 Travel Agency "Gold Tour". All rights reserved.',
+      ru: `© ${new Date().getFullYear()} Туристическое агентство «Золотой тур». Все права защищены.`,
+      en: `© ${new Date().getFullYear()} Travel Agency "Gold Tour". All rights reserved.`,
     },
     privacy: { ru: 'Политика конфиденциальности', en: 'Privacy Policy' },
     personalData: {
