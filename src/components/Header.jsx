@@ -33,35 +33,44 @@ export default function Header() {
   return (
     <>
       {/* Top utility bar */}
-      <div className="bg-navy-950 text-white/80 text-xs lg:text-sm py-2 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
-          <div className="flex items-center gap-3 lg:gap-4 min-w-0">
-            <span className="truncate">{t(company.address)}</span>
-            <span className="text-white/40 shrink-0">|</span>
-            <span className="whitespace-nowrap shrink-0">{t(company.workingHours)}</span>
+      <div className="bg-navy-950 text-white/80 text-xs xl:text-sm py-2 hidden md:block border-b border-white/5">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center gap-3 whitespace-nowrap overflow-hidden">
+          <div className="flex items-center gap-2.5 xl:gap-4 min-w-0 shrink">
+            <span className="hidden xl:inline truncate">{t(company.address)}</span>
+            <span className="xl:hidden truncate">
+              {t({ ru: 'г. Кстово, ул. Чванова, д. 26', en: '26 Chvanova St., Kstovo' })}
+            </span>
+            <span className="hidden lg:inline text-white/35 shrink-0">|</span>
+            <span className="hidden lg:inline shrink-0">{t(company.workingHours)}</span>
           </div>
-          <div className="flex items-center gap-3 lg:gap-4 shrink-0 whitespace-nowrap">
+          <div className="flex items-center gap-2.5 lg:gap-3.5 xl:gap-4 shrink-0 whitespace-nowrap">
             <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer"
-               className="flex items-center gap-1.5 hover:text-green-400 transition-colors">
-              <MessageCircle size={14} /> WhatsApp
+               className="inline-flex items-center gap-1.5 hover:text-green-400 transition-colors whitespace-nowrap shrink-0">
+              <MessageCircle size={14} className="shrink-0" />
+              <span>WhatsApp</span>
             </a>
             <a href={company.telegramUrl} target="_blank" rel="noopener noreferrer"
-               className="flex items-center gap-1.5 hover:text-sky-400 transition-colors">
-              <Send size={14} /> Telegram
+               className="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">
+              <Send size={14} className="shrink-0" />
+              <span>Telegram</span>
             </a>
             <a href={company.maxUrl} target="_blank" rel="noopener noreferrer"
                onClick={handleMaxCopied}
                title={t({ ru: 'Открыть MAX', en: 'Open MAX' })}
-               className="flex items-center gap-1.5 hover:text-violet-400 transition-colors">
-              <MessageSquare size={14} /> {maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}
+               className="inline-flex items-center gap-1.5 hover:text-violet-400 transition-colors whitespace-nowrap shrink-0">
+              <MessageSquare size={14} className="shrink-0" />
+              <span>{maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}</span>
             </a>
             <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
-               className="flex items-center gap-1.5 hover:text-blue-400 transition-colors">
+               title={t({ ru: 'ВКонтакте', en: 'VKontakte' })}
+               className="inline-flex items-center gap-1.5 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">
               <span className="inline-flex items-center justify-center rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-black text-blue-300">VK</span>
-              {t({ ru: 'ВКонтакте', en: 'VKontakte' })}
+              <span className="hidden xl:inline">{t({ ru: 'ВКонтакте', en: 'VKontakte' })}</span>
             </a>
-            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 hover:text-gold-400 transition-colors font-medium whitespace-nowrap">
-              <Phone size={14} className="shrink-0" /> {company.phone}
+            <a href={`tel:${company.phone}`}
+               className="inline-flex items-center gap-1.5 text-white hover:text-gold-400 transition-colors font-semibold whitespace-nowrap shrink-0">
+              <Phone size={14} className="text-gold-400 shrink-0" />
+              <span className="whitespace-nowrap">{company.phone}</span>
             </a>
           </div>
         </div>
@@ -69,13 +78,13 @@ export default function Header() {
 
       {/* Main navbar */}
       <header className="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-white/10 shadow-lg">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           {/* Logo */}
-          <a href="#" className="flex items-center gap-3 group">
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group shrink-0 whitespace-nowrap">
             <img 
               src={logoImg} 
               alt="Золотой тур" 
-              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105" 
+              className="h-10 sm:h-12 w-auto object-contain transition-transform group-hover:scale-105 shrink-0" 
             />
             <div className="flex flex-col">
               <span className="font-heading font-bold text-lg sm:text-xl text-white leading-tight">
@@ -88,25 +97,25 @@ export default function Header() {
           </a>
 
           {/* Desktop nav links */}
-          <nav className="hidden lg:flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
             {navItems.map((item) => (
               <a key={item.href} href={item.href}
-                 className="text-sm text-white/80 hover:text-gold-400 transition-colors font-medium">
+                 className="text-xs xl:text-sm text-white/80 hover:text-gold-400 transition-colors font-medium whitespace-nowrap">
                 {item.label}
               </a>
             ))}
           </nav>
 
           {/* Right side */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0 whitespace-nowrap">
             <button onClick={toggleLang}
                     className="text-xs font-bold px-3 py-1.5 rounded-full border border-white/20 text-white/70 hover:text-gold-400 hover:border-gold-400 transition-all">
               {lang === 'ru' ? 'EN' : 'RU'}
             </button>
             <button onClick={() => setCallbackOpen(true)}
-                    className="hidden md:flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-semibold text-sm px-5 py-2.5 rounded-full transition-all shadow-lg shadow-gold-500/20">
-              <Phone size={16} />
-              {t(nav.callback)}
+                    className="hidden md:flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-navy-950 font-semibold text-xs xl:text-sm px-4 xl:px-5 py-2.5 rounded-full transition-all shadow-lg shadow-gold-500/20 whitespace-nowrap">
+              <Phone size={15} className="shrink-0" />
+              <span>{t(nav.callback)}</span>
             </button>
             <button className="lg:hidden text-white p-2" onClick={() => setMobileOpen(!mobileOpen)}>
               {mobileOpen ? <X size={24} /> : <Menu size={24} />}
