@@ -33,14 +33,14 @@ export default function Header() {
   return (
     <>
       {/* Top utility bar */}
-      <div className="bg-navy-950 text-white/80 text-sm py-2 hidden md:block">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center">
-          <div className="flex items-center gap-4">
-            <span>{t(company.address)}</span>
-            <span className="text-white/40">|</span>
-            <span>{t(company.workingHours)}</span>
+      <div className="bg-navy-950 text-white/80 text-xs lg:text-sm py-2 hidden md:block">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center gap-4">
+          <div className="flex items-center gap-3 lg:gap-4 min-w-0">
+            <span className="truncate">{t(company.address)}</span>
+            <span className="text-white/40 shrink-0">|</span>
+            <span className="whitespace-nowrap shrink-0">{t(company.workingHours)}</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 lg:gap-4 shrink-0 whitespace-nowrap">
             <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer"
                className="flex items-center gap-1.5 hover:text-green-400 transition-colors">
               <MessageCircle size={14} /> WhatsApp
@@ -60,8 +60,8 @@ export default function Header() {
               <span className="inline-flex items-center justify-center rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-black text-blue-300">VK</span>
               {t({ ru: 'ВКонтакте', en: 'VKontakte' })}
             </a>
-            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 hover:text-gold-400 transition-colors">
-              <Phone size={14} /> {company.phone}
+            <a href={`tel:${company.phone}`} className="flex items-center gap-1.5 hover:text-gold-400 transition-colors font-medium whitespace-nowrap">
+              <Phone size={14} className="shrink-0" /> {company.phone}
             </a>
           </div>
         </div>
