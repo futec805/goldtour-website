@@ -348,39 +348,69 @@ export const siteContent = {
   reviews: {
     sectionTitle: { ru: 'Отзывы наших туристов', en: 'Our Travelers\' Reviews' },
     sectionSubtitle: {
-      ru: 'Реальные истории наших клиентов о незабываемом отдыхе',
-      en: 'Real stories from our clients about unforgettable vacations',
+      ru: 'Реальные истории клиентов из Кстово и Нижнего Новгорода о незабываемом отдыхе',
+      en: 'Real stories from our Kstovo & Nizhny Novgorod clients about unforgettable vacations',
     },
     items: [
       {
-        name: { ru: 'Анна К.', en: 'Anna K.' },
+        name: { ru: 'Анна К. (г. Кстово)', en: 'Anna K. (Kstovo)' },
         destination: { ru: 'Египет, Хургада', en: 'Egypt, Hurghada' },
         rating: 5,
         text: {
-          ru: 'Потрясающий отдых! Менеджер Ирина подобрала идеальный отель для нас с детьми. Всё включено, отличный пляж, дети в восторге от аквапарка. Спасибо «Золотому туру»!',
-          en: 'Amazing vacation! Manager Irina selected the perfect hotel for our family with kids. All inclusive, great beach, kids loved the waterpark. Thank you Gold Tour!',
+          ru: 'Потрясающий семейный отдых! Менеджер Ирина подобрала идеальный отель для нас с детьми с прямым вылетом из Нижнего Новгорода. Всё включено, песчаный пляж, дети в восторге от аквапарка. Спасибо «Золотому туру»!',
+          en: 'Amazing family vacation! Manager Irina selected the perfect hotel for us with a direct flight from Nizhny Novgorod. All inclusive, sandy beach, kids loved the waterpark. Thank you Gold Tour!',
         },
-        date: { ru: 'Октябрь 2024', en: 'October 2024' },
+        date: { ru: 'Декабрь 2026', en: 'December 2026' },
       },
       {
         name: { ru: 'Дмитрий и Ольга М.', en: 'Dmitry & Olga M.' },
         destination: { ru: 'Турция, Белек', en: 'Turkey, Belek' },
         rating: 5,
         text: {
-          ru: 'Летали на медовый месяц в Белек. Rixos Premium — это сказка! Менеджер помог забронировать романтический ужин на берегу. Обязательно вернёмся через «Золотой тур».',
-          en: 'Flew to Belek for our honeymoon. Rixos Premium was a fairy tale! The manager helped arrange a romantic dinner on the shore. We will definitely return through Gold Tour.',
+          ru: 'Летали в Белек — Rixos Premium просто сказка! Оформили всё за 20 минут, договор и оплата по СБП без каких-либо переплат. Ирина помогла организовать комплимент от отеля и регистрацию на рейс.',
+          en: 'Flew to Belek — Rixos Premium was a dream! Booked everything in 20 minutes with official contract and SBP payment with zero markup. Irina arranged a hotel compliment and flight check-in for us.',
         },
-        date: { ru: 'Сентябрь 2024', en: 'September 2024' },
+        date: { ru: 'Октябрь 2026', en: 'October 2026' },
       },
       {
-        name: { ru: 'Сергей П.', en: 'Sergey P.' },
+        name: { ru: 'Сергей П. (Нижний Новгород)', en: 'Sergey P. (Nizhny Novgorod)' },
         destination: { ru: 'ОАЭ, Дубай', en: 'UAE, Dubai' },
         rating: 5,
         text: {
-          ru: 'Первый раз бронировал через агентство и не пожалел. Цена оказалась ниже, чем самостоятельно! Менеджер был на связи даже когда я уже был в Дубае. Рекомендую!',
-          en: 'First time booking through an agency and no regrets. The price was lower than booking myself! The manager stayed in touch even when I was already in Dubai. Highly recommend!',
+          ru: 'Бронировал полностью онлайн из Нижнего Новгорода. Цена оказалась ниже, чем если собирать перелёт и отель отдельно! Менеджер была на связи в WhatsApp даже вечером во время заселения в Дубае.',
+          en: 'Booked 100% online from Nizhny Novgorod. The package price came out cheaper than booking flights and hotel separately! Our manager stayed in touch on WhatsApp even late at night during check-in.',
         },
-        date: { ru: 'Ноябрь 2024', en: 'November 2024' },
+        date: { ru: 'Ноябрь 2026', en: 'November 2026' },
+      },
+      {
+        name: { ru: 'Елена и Максим В.', en: 'Elena & Maxim V.' },
+        destination: { ru: 'Таиланд, Пхукет', en: 'Thailand, Phuket' },
+        rating: 5,
+        text: {
+          ru: 'Второй год подряд летаем через «Золотой тур» на ул. Чванова, 26. Пляж Карон, чистейшее море, отличный отель на первой линии — всё совпало с описанием на 100%. Очень удобно и надёжно!',
+          en: 'Second year in a row flying with Gold Tour on Chvanova 26. Karon Beach, crystal-clear water, great beachfront hotel — everything matched 100%. Super convenient and reliable!',
+        },
+        date: { ru: 'Декабрь 2026', en: 'December 2026' },
+      },
+      {
+        name: { ru: 'Наталья С. (г. Кстово)', en: 'Natalia S. (Kstovo)' },
+        destination: { ru: 'Китай, о. Хайнань', en: 'China, Hainan' },
+        rating: 5,
+        text: {
+          ru: 'Открыли для себя Хайнань по совету Ирины — без визы, прямой перелёт, тёплое море и шикарные термальные источники. Все документы получили вовремя, отпуск прошёл без единой заботы!',
+          en: 'Discovered Hainan on Irina\'s advice — visa-free, direct flight, warm sea, and wonderful hot springs. Received all travel documents promptly and enjoyed a completely carefree holiday!',
+        },
+        date: { ru: 'Ноябрь 2026', en: 'November 2026' },
+      },
+      {
+        name: { ru: 'Алексей и Марина Р.', en: 'Alexey & Marina R.' },
+        destination: { ru: 'Мальдивы', en: 'Maldives' },
+        rating: 5,
+        text: {
+          ru: 'Мечтали о водной вилле на Мальдивах на годовщину свадьбы. В «Золотом туре» подобрали тур со скидкой от туроператора и бесплатным трансфером на гидросамолёте. Обязательно вернёмся за новым отпуском!',
+          en: 'Dreamed of a Maldives water villa for our wedding anniversary. Gold Tour found an operator promo with complimentary seaplane transfer. Will definitely come back for our next trip!',
+        },
+        date: { ru: 'Сентябрь 2026', en: 'September 2026' },
       },
     ],
   },

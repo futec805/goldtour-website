@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Send, MessageCircle, MessageSquare, Phone, Mail, Shield, MapPin, Heart } from 'lucide-react';
+import { Send, MessageCircle, MessageSquare, Phone, Mail, Shield, MapPin, CreditCard, QrCode, Building2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
@@ -155,6 +155,33 @@ export default function Footer({ onOpenLegal }) {
                 <span>{t({ ru: 'Сообщество ВКонтакте', en: 'VKontakte Community' })}</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Official Payment Methods Bar */}
+        <div className="border-t border-white/10 pt-6 pb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-xs text-white/50 text-center md:text-left">
+            {t({
+              ru: 'Официальная оплата по договору (онлайн и в офисе г. Кстово):',
+              en: 'Official contract payment methods (online & at Kstovo office):',
+            })}
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-extrabold tracking-wide">
+              <span>МИР</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-500/10 border border-violet-500/25 text-violet-200 text-xs font-bold">
+              <QrCode size={13} className="text-gold-400" />
+              <span>{t({ ru: 'СБП (QR без комиссии)', en: 'SBP Instant QR' })}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 text-xs font-semibold">
+              <CreditCard size={13} className="text-gold-400" />
+              <span>{t({ ru: 'Карты банков РФ', en: 'Russian Bank Cards' })}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-white/80 text-xs font-semibold">
+              <Building2 size={13} className="text-gold-400" />
+              <span>{t({ ru: 'Наличные в офисе', en: 'Cash in Office' })}</span>
+            </span>
           </div>
         </div>
 

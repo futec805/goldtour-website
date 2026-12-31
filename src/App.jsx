@@ -10,6 +10,7 @@ import Reviews from './components/Reviews';
 import FaqSection from './components/FaqSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import MobileQuickBar from './components/MobileQuickBar';
 
 const PopularDestinations = lazy(() => import('./components/PopularDestinations'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
@@ -32,7 +33,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-gold-500 selection:text-navy-950">
+    <div className="min-h-screen pb-14 md:pb-0 bg-white text-slate-900 selection:bg-gold-500 selection:text-navy-950">
       <Header />
       <Hero />
       <TrustBar />
@@ -47,6 +48,7 @@ function App() {
       <FaqSection />
       <ContactSection />
       <Footer onOpenLegal={handleOpenLegal} />
+      <MobileQuickBar />
 
       {/* Global Modals (loaded on demand) */}
       {isBookingOpen && (

@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
 import { copyMaxNumber } from '../utils/maxMessenger';
+import { DEFAULT_PHONE_VALUE, formatPhoneInput, isValidPhone, normalizePhoneForLead } from '../utils/phoneInput';
 
 function getOfficeStatus(now = new Date()) {
   try {
@@ -29,7 +30,8 @@ function getOfficeStatus(now = new Date()) {
 export default function ContactSection() {
   const { t } = useLanguage();
   const { contact, company } = siteContent;
-  const [formData, setFormData] = useState({ name: '', phone: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', phone: DEFAULT_PHONE_VALUE, message: '' });
+  const [phoneError, setPhoneError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [officeStatus, setOfficeStatus] = useState(() => getOfficeStatus());
   const [maxCopied, setMaxCopied] = useState(false);
@@ -52,17 +54,28 @@ export default function ContactSection() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidPhone(formData.phone)) {
+      setPhoneError(
+        t({
+          ru: 'Введите корректный номер телефона (10 цифр без кода или 11 цифр с +7 / 8)',
+          en: 'Please enter a complete phone number (at least 10 digits)',
+        }),
+      );
+      return;
+    }
+    setPhoneError('');
     if (formData.name && formData.phone) {
       sendLeadToJivo({
         source: 'Форма обратной связи (Контакты)',
         name: formData.name,
-        phone: formData.phone,
+        phone: normalizePhoneForLead(formData.phone),
         message: formData.message || 'Запрос консультации с сайта.',
       });
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
-        setFormData({ name: '', phone: '', message: '' });
+        setFormData({ name: '', phone: DEFAULT_PHONE_VALUE, message: '' });
+        setPhoneError('');
       }, 3500);
     }
   };
@@ -224,15 +237,16 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              {/* Map embed / preview */}
-              <div className="h-44 rounded-2xl overflow-hidden border border-white/10 bg-slate-900 relative isolate">
+              {/* Native Yandex Maps embed */}
+              <div className="h-52 sm:h-56 rounded-2xl overflow-hidden border border-white/10 bg-slate-900 relative isolate">
                 <iframe
-                  title="Office Map"
-                  src="https://www.openstreetmap.org/export/embed.html?bbox=44.1850%2C56.1450%2C44.2050%2C56.1580&amp;layer=mapnik&amp;marker=56.1513%2C44.1956"
-                  className="w-full h-full border-0 filter brightness-90 contrast-125"
+                  title={t({ ru: 'Яндекс Карта — офис Золотой тур, Кстово, ул. Чванова, 26', en: 'Yandex Map — Gold Tour Office, Kstovo' })}
+                  src="https://yandex.ru/map-widget/v1/?ll=44.195600%2C56.151300&z=16&pt=44.195600%2C56.151300%2Cpm2rdm"
+                  className="w-full h-full border-0"
                   loading="lazy"
+                  allowFullScreen
                 />
-                <div className="absolute top-2 left-2 bg-navy-950/90 backdrop-blur-md px-2.5 py-1 rounded-md text-[11px] text-gold-400 font-bold border border-white/10">
+                <div className="pointer-events-none absolute top-2.5 left-2.5 bg-navy-950/90 backdrop-blur-md px-3 py-1 rounded-lg text-[11px] text-gold-400 font-bold border border-white/10 shadow-md">
                   📍 {t({ ru: 'г. Кстово, ул. Чванова, д. 26', en: 'Kstovo, 26 Chvanova St.' })}
                 </div>
               </div>
@@ -275,16 +289,27 @@ export default function ContactSection() {
 
                   <div>
                     <label className="block text-xs text-white/60 mb-1.5 font-medium">
-                      {t({ ru: 'Номер телефона', en: 'Phone Number' })} *
+                      {t({ ru: 'Номер телефона (можно с +7 или без кода)', en: 'Phone Number (with or without +7)' })} *
                     </label>
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
                       required
                       value={formData.phone}
-                      onChange={(e) => handleChange('phone', e.target.value)}
-                      placeholder={t(contact.phonePlaceholder)}
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500 transition-colors text-sm"
+                      onChange={(e) => {
+                        const next = formatPhoneInput(e.target.value, formData.phone);
+                        handleChange('phone', next);
+                        if (phoneError && isValidPhone(next)) setPhoneError('');
+                      }}
+                      placeholder={t({ ru: '+7 (960) 000-00-00 или 960 000-00-00', en: '+7 (___) ___-__-__ or 10 digits' })}
+                      className={`w-full bg-white/5 border rounded-2xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none transition-colors text-sm ${
+                        phoneError ? 'border-red-400 focus:border-red-400' : 'border-white/10 focus:border-gold-500'
+                      }`}
                     />
+                    {phoneError && (
+                      <p className="text-xs text-red-400 mt-1.5">{phoneError}</p>
+                    )}
                   </div>
 
                   <div>

@@ -4,13 +4,15 @@ import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
 import { useModalEffects } from '../utils/useModalEffects';
+import { DEFAULT_PHONE_VALUE, formatPhoneInput, isValidPhone, normalizePhoneForLead } from '../utils/phoneInput';
 
 export default function BookingModal({ isOpen, onClose, tour }) {
   const { t } = useLanguage();
   const { bookingModal } = siteContent;
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(DEFAULT_PHONE_VALUE);
+  const [phoneError, setPhoneError] = useState('');
   const [email, setEmail] = useState('');
 
   useModalEffects(isOpen, onClose);
@@ -33,6 +35,17 @@ export default function BookingModal({ isOpen, onClose, tour }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isValidPhone(phone)) {
+      setPhoneError(
+        t({
+          ru: 'Введите корректный номер телефона (10 цифр без кода или 11 цифр с +7 / 8)',
+          en: 'Please enter a complete phone number (at least 10 digits)',
+        }),
+      );
+      return;
+    }
+    setPhoneError('');
+    const formattedPhone = normalizePhoneForLead(phone);
     const tourTitle = getTourTitle();
     const tourPrice = getTourPrice();
 
@@ -51,7 +64,7 @@ export default function BookingModal({ isOpen, onClose, tour }) {
       source: 'Заявка на бронирование тура',
       name,
       email,
-      phone,
+      phone: formattedPhone,
       tourSummary: details,
       message: `Прошу забронировать или подобрать тур: ${details}`,
       customFields: [
@@ -64,7 +77,8 @@ export default function BookingModal({ isOpen, onClose, tour }) {
     setTimeout(() => {
       setSubmitted(false);
       setName('');
-      setPhone('');
+      setPhone(DEFAULT_PHONE_VALUE);
+      setPhoneError('');
       setEmail('');
       onClose();
     }, 3500);
@@ -142,12 +156,23 @@ export default function BookingModal({ isOpen, onClose, tour }) {
               <div>
                 <input
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
                   required
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder={t(bookingModal.phonePlaceholder)}
-                  className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-gold-500 transition-colors"
+                  onChange={(e) => {
+                    const next = formatPhoneInput(e.target.value, phone);
+                    setPhone(next);
+                    if (phoneError && isValidPhone(next)) setPhoneError('');
+                  }}
+                  placeholder={t({ ru: '+7 (960) 000-00-00 или 960 000-00-00', en: '+7 (___) ___-__-__ or 10 digits' })}
+                  className={`w-full bg-white/5 border rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none transition-colors ${
+                    phoneError ? 'border-red-400 focus:border-red-400' : 'border-white/10 focus:border-gold-500'
+                  }`}
                 />
+                {phoneError && (
+                  <p className="text-xs text-red-400 mt-1.5">{phoneError}</p>
+                )}
               </div>
 
               <div>
