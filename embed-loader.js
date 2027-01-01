@@ -218,6 +218,7 @@
 
     document.title = "Турагентство «Золотой тур» Кстово и Нижний Новгород — Поиск и подбор туров онлайн";
     setMeta("name", "yandex-verification", "f16723bde17fbb15");
+    setMeta("name", "google-site-verification", "kUaHhxbo1u3TvBoD8pB-KwAr41TbRc1JYS1_3QOaMns");
     setMeta("name", "description", "Туристическое агентство «Золотой тур» (г. Кстово, ул. Чванова, д. 26). Онлайн-поиск и горящие туры из Нижнего Новгорода и Москвы по 80+ туроператорам: Турция, Египет, ОАЭ, Таиланд, Мальдивы, Хайнань. 0% скрытых комиссий.");
     setMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1");
     setMeta("name", "theme-color", "#0B1120");
