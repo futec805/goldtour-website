@@ -3,8 +3,8 @@
   window.__GOLDTOUR_SPA_MOUNTED__ = true;
 
   var CSS_URL = "https://futec805.github.io/goldtour-website/assets/index-Dy7FX6pj.css";
-  var JS_URL = "https://futec805.github.io/goldtour-website/assets/index-BUPv7sTa.js";
-  var PRELOAD_URLS = ["https://futec805.github.io/goldtour-website/assets/index-BUPv7sTa.js"];
+  var JS_URL = "https://futec805.github.io/goldtour-website/assets/index-B8MvhTn9.js";
+  var PRELOAD_URLS = ["https://futec805.github.io/goldtour-website/assets/index-B8MvhTn9.js"];
   var FAVICON_URL = "https://futec805.github.io/goldtour-website/images/logo.png";
   var FONTS_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap";
 
