@@ -3,6 +3,7 @@ import { Phone, MessageCircle, Send, MessageSquare, Search } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
+import { trackGoal } from '../utils/analytics';
 
 export default function MobileQuickBar() {
   const { t } = useLanguage();
@@ -10,6 +11,7 @@ export default function MobileQuickBar() {
   const [maxCopied, setMaxCopied] = useState(false);
 
   const handleMaxTap = () => {
+    trackGoal('max_click', { placement: 'mobile_bar' });
     copyMaxNumber(company.maxPhoneRaw, () => {
       setMaxCopied(true);
       setTimeout(() => setMaxCopied(false), 2500);
@@ -21,6 +23,7 @@ export default function MobileQuickBar() {
       <div className="grid grid-cols-5 gap-1 items-center max-w-md mx-auto">
         <a
           href={`tel:${company.phone}`}
+          onClick={() => trackGoal('phone_click', { placement: 'mobile_bar' })}
           className="flex flex-col items-center justify-center py-1 rounded-xl text-white/85 hover:text-gold-400 active:bg-white/5 transition-colors"
         >
           <Phone size={17} className="text-gold-400 mb-0.5" />
@@ -33,6 +36,7 @@ export default function MobileQuickBar() {
           href={company.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackGoal('whatsapp_click', { placement: 'mobile_bar' })}
           className="flex flex-col items-center justify-center py-1 rounded-xl text-white/85 hover:text-green-400 active:bg-white/5 transition-colors"
         >
           <MessageCircle size={17} className="text-green-400 mb-0.5" />
@@ -43,6 +47,7 @@ export default function MobileQuickBar() {
           href={company.telegramUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => trackGoal('telegram_click', { placement: 'mobile_bar' })}
           className="flex flex-col items-center justify-center py-1 rounded-xl text-white/85 hover:text-sky-400 active:bg-white/5 transition-colors"
         >
           <Send size={17} className="text-sky-400 mb-0.5" />

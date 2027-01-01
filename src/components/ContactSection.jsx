@@ -5,6 +5,7 @@ import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
 import { copyMaxNumber } from '../utils/maxMessenger';
 import { DEFAULT_PHONE_VALUE, formatPhoneInput, isValidPhone, normalizePhoneForLead } from '../utils/phoneInput';
+import { trackGoal } from '../utils/analytics';
 
 function getOfficeStatus(now = new Date()) {
   try {
@@ -37,6 +38,7 @@ export default function ContactSection() {
   const [maxCopied, setMaxCopied] = useState(false);
 
   const handleMaxClick = () => {
+    trackGoal('max_click', { placement: 'contacts' });
     copyMaxNumber(company.maxPhoneRaw, () => {
       setMaxCopied(true);
       setTimeout(() => setMaxCopied(false), 3000);
@@ -71,6 +73,7 @@ export default function ContactSection() {
         phone: normalizePhoneForLead(formData.phone),
         message: formData.message || 'Запрос консультации с сайта.',
       });
+      trackGoal('contact_submit');
       setSubmitted(true);
       setTimeout(() => {
         setSubmitted(false);
@@ -163,6 +166,7 @@ export default function ContactSection() {
                   href={company.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackGoal('whatsapp_click', { placement: 'contacts' })}
                   className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white py-3 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-green-600/20 text-center"
                 >
                   <MessageCircle size={18} className="shrink-0" />
@@ -172,6 +176,7 @@ export default function ContactSection() {
                   href={company.telegramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackGoal('telegram_click', { placement: 'contacts' })}
                   className="flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-white py-3 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-sky-500/20 text-center"
                 >
                   <Send size={18} className="shrink-0" />
@@ -191,6 +196,7 @@ export default function ContactSection() {
                   href={company.vkUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackGoal('vk_click', { placement: 'contacts' })}
                   className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3 px-3 rounded-2xl font-semibold text-sm transition-all shadow-lg shadow-blue-600/20 text-center"
                 >
                   <span className="rounded bg-white/20 px-1.5 py-0.5 text-xs font-black">VK</span>

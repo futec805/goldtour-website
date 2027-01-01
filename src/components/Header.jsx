@@ -3,6 +3,7 @@ import { Menu, X, Phone, MessageCircle, Send, MessageSquare } from 'lucide-react
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
+import { trackGoal } from '../utils/analytics';
 import logoImg from '../assets/logo.png';
 
 const CallbackModal = lazy(() => import('./CallbackModal'));
@@ -15,6 +16,7 @@ export default function Header() {
   const { nav, company } = siteContent;
 
   const handleMaxCopied = () => {
+    trackGoal('max_click', { placement: 'header' });
     copyMaxNumber(company.maxPhoneRaw, () => {
       setMaxCopied(true);
       setTimeout(() => setMaxCopied(false), 2500);
@@ -45,11 +47,13 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-2.5 lg:gap-3.5 xl:gap-4 shrink-0 whitespace-nowrap">
             <a href={company.whatsappUrl} target="_blank" rel="noopener noreferrer"
+               onClick={() => trackGoal('whatsapp_click', { placement: 'header' })}
                className="inline-flex items-center gap-1.5 hover:text-green-400 transition-colors whitespace-nowrap shrink-0">
               <MessageCircle size={14} className="shrink-0" />
               <span>WhatsApp</span>
             </a>
             <a href={company.telegramUrl} target="_blank" rel="noopener noreferrer"
+               onClick={() => trackGoal('telegram_click', { placement: 'header' })}
                className="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors whitespace-nowrap shrink-0">
               <Send size={14} className="shrink-0" />
               <span>Telegram</span>
@@ -62,12 +66,14 @@ export default function Header() {
               <span>{maxCopied ? t({ ru: 'Скопировано!', en: 'Copied!' }) : 'MAX'}</span>
             </a>
             <a href={company.vkUrl} target="_blank" rel="noopener noreferrer"
+               onClick={() => trackGoal('vk_click', { placement: 'header' })}
                title={t({ ru: 'ВКонтакте', en: 'VKontakte' })}
                className="inline-flex items-center gap-1.5 hover:text-blue-400 transition-colors whitespace-nowrap shrink-0">
               <span className="inline-flex items-center justify-center rounded bg-blue-500/20 px-1.5 py-0.5 text-[10px] font-black text-blue-300">VK</span>
               <span className="hidden xl:inline">{t({ ru: 'ВКонтакте', en: 'VKontakte' })}</span>
             </a>
             <a href={`tel:${company.phone}`}
+               onClick={() => trackGoal('phone_click', { placement: 'header' })}
                className="inline-flex items-center gap-1.5 text-white hover:text-gold-400 transition-colors font-semibold whitespace-nowrap shrink-0">
               <Phone size={14} className="text-gold-400 shrink-0" />
               <span className="whitespace-nowrap">{company.phone}</span>

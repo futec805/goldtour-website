@@ -3,6 +3,7 @@ import { Send, MessageCircle, MessageSquare, Phone, Mail, Shield, MapPin, Credit
 import { useLanguage } from '../context/LanguageContext';
 import { siteContent } from '../data/siteContent';
 import { copyMaxNumber } from '../utils/maxMessenger';
+import { trackGoal } from '../utils/analytics';
 import logoImg from '../assets/logo.png';
 
 export default function Footer({ onOpenLegal }) {
@@ -11,6 +12,7 @@ export default function Footer({ onOpenLegal }) {
   const [maxCopied, setMaxCopied] = useState(false);
 
   const handleMaxClick = () => {
+    trackGoal('max_click', { placement: 'footer' });
     copyMaxNumber(company.maxPhoneRaw, () => {
       setMaxCopied(true);
       setTimeout(() => setMaxCopied(false), 3000);
@@ -86,6 +88,7 @@ export default function Footer({ onOpenLegal }) {
             <div className="space-y-3 text-xs sm:text-sm">
               <a
                 href={`tel:${company.phone}`}
+                onClick={() => trackGoal('phone_click', { placement: 'footer' })}
                 className="flex items-center gap-2.5 text-white/70 hover:text-gold-400 transition-colors font-medium"
               >
                 <Phone size={15} className="text-gold-400" /> {company.phone}
@@ -119,6 +122,7 @@ export default function Footer({ onOpenLegal }) {
                 href={company.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal('whatsapp_click', { placement: 'footer' })}
                 className="flex items-center gap-2.5 bg-white/5 hover:bg-green-600/20 border border-white/10 hover:border-green-500/40 text-white/80 hover:text-green-300 p-2.5 rounded-xl transition-all text-xs font-medium"
               >
                 <MessageCircle size={16} className="text-green-400" /> WhatsApp Direct Chat
@@ -127,6 +131,7 @@ export default function Footer({ onOpenLegal }) {
                 href={company.telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal('telegram_click', { placement: 'footer' })}
                 className="flex items-center gap-2.5 bg-white/5 hover:bg-sky-600/20 border border-white/10 hover:border-sky-500/40 text-white/80 hover:text-sky-300 p-2.5 rounded-xl transition-all text-xs font-medium"
               >
                 <Send size={16} className="text-sky-400" /> Telegram Channel & Bot
@@ -149,6 +154,7 @@ export default function Footer({ onOpenLegal }) {
                 href={company.vkUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal('vk_click', { placement: 'footer' })}
                 className="flex items-center gap-2.5 bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/40 text-white/80 hover:text-blue-300 p-2.5 rounded-xl transition-all text-xs font-medium"
               >
                 <span className="inline-flex items-center justify-center rounded bg-blue-500/25 px-1.5 py-0.5 text-[10px] font-black text-blue-300 shrink-0">VK</span>

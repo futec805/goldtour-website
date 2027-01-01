@@ -5,6 +5,7 @@ import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
 import { useModalEffects } from '../utils/useModalEffects';
 import { DEFAULT_PHONE_VALUE, formatPhoneInput, isValidPhone, normalizePhoneForLead } from '../utils/phoneInput';
+import { trackGoal } from '../utils/analytics';
 
 export default function CallbackModal({ isOpen, onClose }) {
   const { t } = useLanguage();
@@ -42,6 +43,7 @@ export default function CallbackModal({ isOpen, onClose }) {
       phone: normalizePhoneForLead(phone),
       message: 'Прошу перезвонить по поводу подбора тура.',
     });
+    trackGoal('callback_submit');
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

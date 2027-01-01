@@ -5,6 +5,7 @@ import { siteContent } from '../data/siteContent';
 import { sendLeadToJivo } from '../utils/jivoBridge';
 import { useModalEffects } from '../utils/useModalEffects';
 import { DEFAULT_PHONE_VALUE, formatPhoneInput, isValidPhone, normalizePhoneForLead } from '../utils/phoneInput';
+import { trackGoal } from '../utils/analytics';
 
 export default function BookingModal({ isOpen, onClose, tour }) {
   const { t } = useLanguage();
@@ -72,6 +73,7 @@ export default function BookingModal({ isOpen, onClose, tour }) {
         { title: 'Стоимость', content: tourPrice },
       ],
     });
+    trackGoal('booking_submit', { tour: tourTitle });
 
     setSubmitted(true);
     setTimeout(() => {
